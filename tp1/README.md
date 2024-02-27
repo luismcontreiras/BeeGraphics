@@ -4,9 +4,9 @@
 
 ## TP 1 Notes
 
-(add your main observations/remarks about your experiments here, in a bulleted list, and remove this line. Some examples below)
+- No exercício 1 criamos a classe "MyTriangle.js" e "MyParallellogram.js" com o mínimo de troângiulos possível , 1 para "MyTriangle.js" e 2 para "MyParallellogram.js". Adicionamos também checkboxes que controlam a visibilidades das peças.
+- No exercício 2 criamos as classes "MyTriangleBig.js" e "MyTriangleSmall.js"
 
-- In exercise 1 we observed X
-- In exercise 2 we had difficulties in Y
+![Screenshot 1](screenshots/cg-t10g05-tp1-1.jpg)
 
-![Screenshot 1](screenshots/cg-t0xgxx-tp1-n.png)
+![Screenshot 2](screenshots/cg-t10g05-tp1-2.jpg)
