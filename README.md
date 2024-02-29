@@ -1,6 +1,6 @@
 # CG 2023/2024
 
-## Group T0xG0y
+## Group T10G05
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
 | Luís Contreiras  | 202108742 | up202108742@up.pt  |
