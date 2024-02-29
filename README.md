@@ -3,8 +3,8 @@
 ## Group T0xG0y
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| Luís Contreiras  | 202108742 | up202108742@up.pt  |
+| Guilherme Koch   | 202108760 | up202108760@up.pt  |
 
 ----
 
