@@ -1,9 +1,5 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
-import { MyDiamond } from "./MyDiamond.js";
-import { MyTriangle } from "./MyTriangle.js";
-import { MyParallelogram } from "./MyParallelogram.js";
-import { MyTriangleSmall } from "./MyTriangleSmall.js";
-import { MyTriangleBig } from "./MyTriangleBig.js";
+import { MyTangram } from "./MyTangram.js";
 
 /**
  * MyScene
@@ -29,19 +25,11 @@ export class MyScene extends CGFscene {
 
     //Initialize scene objects
     this.axis = new CGFaxis(this);
-    this.diamond = new MyDiamond(this);
-    this.triangle = new MyTriangle(this);
-    this.parallelogram = new MyParallelogram(this);
-    this.striangle = new MyTriangleSmall(this);
-    this.btriangle = new MyTriangleBig(this);
+    this.tangram = new MyTangram(this);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
-    this.displayDiamond = true;
-    this.displayTriangle = true;
-    this.displayParallelogram = true;
-    this.displaySTriangle = true;
-    this.displayBTriangle = true;
+    this.displayTangram = true;
     this.scaleFactor = 1;
   }
   initLights() {
@@ -102,59 +90,10 @@ export class MyScene extends CGFscene {
 
     this.multMatrix(sca);
 
-    //diamond
-    this.pushMatrix()
-    let transmatrix = [
-      1 ,0 ,0 ,0,
-      0, 1, 0, 0,
-      0, 0, 1, 0,
-      1, -2, 0, 1
-    ];
-    this.multMatrix(transmatrix)
-    this.diamond.display()
-    this.popMatrix()
-   
-    //triangle
-    this.pushMatrix()
-    this.translate(0,2,0)
-    this.rotate(-90*Math.PI/180,0,0,1)
-    this.triangle.display()
-    this.popMatrix()
 
-    //parallellogram
-    this.pushMatrix()
-    this.rotate(180 * Math.PI / 180, 0, 1, 0)
-    this.translate(-1,-3,0)
-    this.parallelogram.display()
-    this.popMatrix()
-
-    //small triangle 1
-    this.pushMatrix()
-    this.translate(-1,-2,0)
-    this.striangle.display()
-    this.popMatrix()
-
-    //small triangle 2
-    this.pushMatrix()
-    this.rotate(90*Math.PI/180,0,0,1)
-    this.translate(2,-1,0)
-    this.striangle.display()
-    this.popMatrix()
-
-    //big triangle 1
-    this.pushMatrix()
-    this.rotate(90*Math.PI/180,0,0,1)
-    this.btriangle.display()
-    this.popMatrix()
-
-    //big triangle 2
-    this.pushMatrix()
-    this.rotate(-90*Math.PI/180,0,0,1)
-    this.btriangle.display()
-    this.popMatrix()
-
-    
     // ---- BEGIN Primitive drawing section
+
+    if (this.displayTangram) this.tangram.display()
 
 
 
