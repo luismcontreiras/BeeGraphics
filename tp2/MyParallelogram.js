@@ -18,7 +18,6 @@ export class MyParallelogram extends CGFobject {
             3, 1, 0,    //3
         ];
 
-        //Counter-clockwise reference of vertices
         this.indices = [
             0, 1, 2,
             2, 1, 3,
