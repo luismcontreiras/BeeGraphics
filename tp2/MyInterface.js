@@ -20,7 +20,6 @@ export class MyInterface extends CGFinterface {
         //Checkbox element in GUI
         this.gui.add(this.scene, 'displayAxis').name('Axis');
         this.gui.add(this.scene, 'displayTangram').name('Tangram')
-        this.gui.add(this.scene, 'displayUnitCube').name('UnitCube')
 
 
         //Slider element in GUI
