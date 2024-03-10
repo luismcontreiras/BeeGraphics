@@ -22,7 +22,26 @@ export class MyPrism extends CGFobject {
         for (var i = 0; i < this.slices; i++) {
             var x = Math.cos(ang);
             var y = Math.sin(ang);
+            // Vertices da base
+            this.vertices.push(x, y, 0);
 
+            // Vertices do topo
+            this.vertices.push(x, y, 1);
+
+            ang += alpha;
+        }
+        // Índices
+        for (var i = 0; i < this.slices * 2; i += 2) {
+            this.indices.push((i + 2) % (this.slices * 2), (i + 1) % (this.slices * 2), i);
+            this.indices.push((i + 2) % (this.slices * 2), (i + 3) % (this.slices * 2), i+1);
+
+            this.indices.push(i, (i + 1) % (this.slices * 2), (i + 2) % (this.slices * 2));
+            this.indices.push(i + 1, (i + 3) % (this.slices * 2), (i + 2) % (this.slices * 2));
+        }
+
+        for (var i = 0; i < this.slices; i++) {
+            var x = Math.cos(ang);
+            var y = Math.sin(ang);
             // Vertices da base
             this.vertices.push(x, y, 0);
 
@@ -32,13 +51,25 @@ export class MyPrism extends CGFobject {
             ang += alpha;
         }
 
-        // Índices
-        for (var i = 0; i < this.slices * 2; i += 2) {
-            this.indices.push((i + 2) % (this.slices * 2), (i + 1) % (this.slices * 2), i);
-            this.indices.push((i + 2) % (this.slices * 2), (i + 3) % (this.slices * 2), i+1);
 
-            this.indices.push(i, (i + 1) % (this.slices * 2), (i + 2) % (this.slices * 2));
-            this.indices.push(i + 1, (i + 3) % (this.slices * 2), (i + 2) % (this.slices * 2));
+        for (var i = 0; i < this.slices; i++) {
+            var normalX = Math.cos(alpha * i + alpha / 2);
+            var normalY = Math.sin(alpha * i + alpha / 2);
+
+            // Normais da base
+            this.normals.push(normalX, normalY, 0);
+            // Normais do topo
+            this.normals.push(normalX, normalY, 0);
+        }
+
+        for (var i = 0; i < this.slices; i++) {
+            var normalX = Math.cos(alpha * i + -(alpha / 2));
+            var normalY = Math.sin(alpha * i + -(alpha / 2));
+
+            // Normais da base
+            this.normals.push(normalX, normalY, 0);
+            // Normais do topo
+            this.normals.push(normalX, normalY, 0);
         }
 
         this.primitiveType = this.scene.gl.TRIANGLES;
