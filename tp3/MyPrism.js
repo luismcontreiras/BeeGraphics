@@ -19,58 +19,74 @@ export class MyPrism extends CGFobject {
         var alpha = (2 * Math.PI) / this.slices;
 
         // Vertices
-        for (var i = 0; i < this.slices; i++) {
-            var x = Math.cos(ang);
-            var y = Math.sin(ang);
-            // Vertices da base
-            this.vertices.push(x, y, 0);
+        for (var j = 0; j < this.stacks; j++) {
+            for (var i = 0; i < this.slices; i++) {
+                var x = Math.cos(ang);
+                var y = Math.sin(ang);
+                // Vertices da base
+                this.vertices.push(x, y, j);
 
-            // Vertices do topo
-            this.vertices.push(x, y, 1);
+                // Vertices do topo
+                this.vertices.push(x, y, j+1);
 
-            ang += alpha;
+                ang += alpha;
+            }
         }
         // Índices
-        for (var i = 0; i < this.slices * 2; i += 2) {
-            this.indices.push((i + 2) % (this.slices * 2), (i + 1) % (this.slices * 2), i);
-            this.indices.push((i + 2) % (this.slices * 2), (i + 3) % (this.slices * 2), i+1);
-
-            this.indices.push(i, (i + 1) % (this.slices * 2), (i + 2) % (this.slices * 2));
-            this.indices.push(i + 1, (i + 3) % (this.slices * 2), (i + 2) % (this.slices * 2));
+        for (var j = 0; j < this.stacks; j++) {
+            for (var i = j * this.slices * 2; i < this.slices * 2 * (j + 1); i += 2) {
+                this.indices.push(i, (i + 1) % (this.slices * 2) + (j * this.slices * 2), (i + 2) % (this.slices * 2) + (j * this.slices * 2));
+                this.indices.push((i + 2) % (this.slices * 2) + (j * this.slices * 2),(i + 1) % (this.slices * 2) + (j * this.slices * 2),i);
+                this.indices.push((i + 1) % (this.slices * 2) + (j * this.slices * 2), (i + 3) % (this.slices * 2) + (j * this.slices * 2), (i + 2) % (this.slices * 2) + (j * this.slices * 2));
+                this.indices.push((i + 2) % (this.slices * 2) + (j * this.slices * 2),(i + 3) % (this.slices * 2) + (j * this.slices * 2),(i + 1) % (this.slices * 2) + (j * this.slices * 2));
+            }
         }
 
-        for (var i = 0; i < this.slices; i++) {
-            var x = Math.cos(ang);
-            var y = Math.sin(ang);
-            // Vertices da base
-            this.vertices.push(x, y, 0);
+        for (var j = 0; j < this.stacks; j++) {
+            for (var i = 0; i < this.slices; i++) {
+                var x = Math.cos(ang);
+                var y = Math.sin(ang);
+                // Vertices da base
+                this.vertices.push(x, y, j);
 
-            // Vertices do topo
-            this.vertices.push(x, y, 1);
+                // Vertices do topo
+                this.vertices.push(x, y, j+1);
 
-            ang += alpha;
+                ang += alpha;
+            }
         }
 
-
-        for (var i = 0; i < this.slices; i++) {
-            var normalX = Math.cos(alpha * i + alpha / 2);
-            var normalY = Math.sin(alpha * i + alpha / 2);
-
-            // Normais da base
-            this.normals.push(normalX, normalY, 0);
-            // Normais do topo
-            this.normals.push(normalX, normalY, 0);
+        for (var j = 0; j < this.stacks; j++) {
+            for (var i = 0; i < this.slices; i++) {
+                var normalX, normalY;
+        
+                normalX = Math.cos(alpha * i + alpha / 2);
+                normalY = Math.sin(alpha * i + alpha / 2);
+                
+        
+                // Normals da base
+                this.normals.push(normalX, normalY, 0);
+                // Normals do topo
+                this.normals.push(normalX, normalY, 0);
+            }
         }
 
-        for (var i = 0; i < this.slices; i++) {
-            var normalX = Math.cos(alpha * i + -(alpha / 2));
-            var normalY = Math.sin(alpha * i + -(alpha / 2));
-
-            // Normais da base
-            this.normals.push(normalX, normalY, 0);
-            // Normais do topo
-            this.normals.push(normalX, normalY, 0);
+        for (var j = 0; j < this.stacks; j++) {
+            for (var i = 0; i < this.slices; i++) {
+                var normalX, normalY;
+    
+                normalX = Math.cos(alpha * i - alpha / 2);
+                normalY = Math.sin(alpha * i - alpha / 2);
+                
+        
+                // Normals da base
+                this.normals.push(normalX, normalY, 0);
+                // Normals do topo
+                this.normals.push(normalX, normalY, 0);
+            }
         }
+            
+        
 
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
