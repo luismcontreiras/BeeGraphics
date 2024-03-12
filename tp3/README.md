@@ -13,7 +13,7 @@
 ![Screenshot 2](screenshots/CG-t10g05-tp3-2.jpg)
 
 
-- No exercício 2 desenvolvemos um algoritmo para construir um prisma com lados (slices) e andares (stacks) variáveis, tivemos inicialmente alguma dificuldade no cálculo das normais do prisma devido a um erro na construção dos vértices dos prismas.
+- No exercício 2 desenvolvemos um algoritmo para construir um prisma com lados (slices) e andares (stacks) variáveis, tivemos inicialmente alguma dificuldade no cálculo das normais do prisma devido a um erro na construção dos vértices.
 
 ![Screenshot 3](screenshots/cg-t10g05-tp3-3.PNG)
 
@@ -21,4 +21,4 @@
 - No exercício 3 simplificamos o código de modo a construir apenas os vértices estritamente necessários à construção de normais perpendiculares a cada vértice (não havendo necessidade de os duplicar).
 
 
-![Screenshot 3](screenshots/cg-t10g05-tp3-4.PNG)
+![Screenshot 3](screenshots/cg-t10g05-tp3-4.png)
