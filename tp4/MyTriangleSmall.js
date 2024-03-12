@@ -5,8 +5,9 @@ import { CGFobject } from '../lib/CGF.js';
  * @param scene - Reference to MyScene object
  */
 export class MyTriangleSmall extends CGFobject {
-    constructor(scene) {
+    constructor(scene, texcoords) {
         super(scene);
+        this.texCoords = texcoords;
         this.initBuffers();
     }
 

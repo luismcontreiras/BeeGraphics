@@ -5,8 +5,9 @@ import { CGFobject } from '../lib/CGF.js';
  * @param scene - Reference to MyScene object
  */
 export class MyTriangleBig extends CGFobject {
-    constructor(scene) {
+    constructor(scene, texcoords) {
         super(scene);
+        this.texCoords = texcoords;
         this.initBuffers();
     }
 
@@ -27,6 +28,9 @@ export class MyTriangleBig extends CGFobject {
             0, 0, 1,
             0, 0, 1,
         ];
+
+
+
 
         //The defined indices (and corresponding vertices)
         //will be read in groups of three to draw triangles

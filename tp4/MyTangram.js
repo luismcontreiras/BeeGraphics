@@ -15,8 +15,10 @@ export class MyTangram extends CGFobject {
         this.diamond = new MyDiamond(this.scene);
         this.triangle = new MyTriangle(this.scene);
         this.parallelogram = new MyParallelogram(this.scene);
-        this.striangle = new MyTriangleSmall(this.scene);
-        this.btriangle = new MyTriangleBig(this.scene);
+        this.s1triangle = new MyTriangleSmall(this.scene, [0, 0.5, 0.25, 0.25, 0, 0]);
+        this.s2triangle = new MyTriangleSmall(this.scene, [0.75, 0.75, 0.5, 0.5, 0.25, 0.75]);
+        this.b1triangle = new MyTriangleBig(this.scene, [1, 1, 0.5, 0.5, 1, 0]);
+        this.b2triangle = new MyTriangleBig(this.scene, [1, 0, 0.5, 0.5, 0, 0]);
         this.initMaterials();
     }
     initMaterials() {
@@ -56,13 +58,11 @@ export class MyTangram extends CGFobject {
         this.triangleBlueMaterial.setSpecular(1, 0, 0, 1.0);
         this.triangleBlueMaterial.setShininess(10.0);
 
-        this.diamondMaterial = new CGFappearance(this.scene);
-        this.diamondMaterial.setAmbient(0, 0, 0, 1.0);
-        this.diamondMaterial.setDiffuse(0, 0, 1, 0);
-        this.diamondMaterial.setSpecular(1, 0, 0, 1.0);
-        this.diamondMaterial.setShininess(10.0);
-        this.diamondMaterial.loadTexture('images/tangram.png');
-        this.diamondMaterial.setTextureWrap('REPEAT', 'REPEAT');
+        this.tMaterial = new CGFappearance(this.scene);
+        this.tMaterial.setAmbient(0, 0, 0, 1.0);
+        this.tMaterial.setSpecular(1, 0, 0, 1.0);
+        this.tMaterial.setShininess(10.0);
+        this.tMaterial.loadTexture('images/tangram-lines.png');
 
     }
 
@@ -77,7 +77,7 @@ export class MyTangram extends CGFobject {
             1, -2, 0, 1
         ];
         this.scene.multMatrix(transmatrix)
-        this.scene.diamondMaterial.apply();
+        this.tMaterial.apply();
         this.diamond.display()
         this.scene.popMatrix()
 
@@ -85,7 +85,7 @@ export class MyTangram extends CGFobject {
         this.scene.pushMatrix()
         this.scene.translate(0, 2, 0)
         this.scene.rotate(-90 * Math.PI / 180, 0, 0, 1)
-        this.trianglePinkMaterial.apply()
+        this.tMaterial.apply()
         this.triangle.display()
         this.scene.popMatrix()
 
@@ -93,37 +93,37 @@ export class MyTangram extends CGFobject {
         this.scene.pushMatrix()
         this.scene.rotate(180 * Math.PI / 180, 0, 1, 0)
         this.scene.translate(-1, -3, 0)
-        this.paralellogramMaterial.apply()
+        this.tMaterial.apply()
         this.parallelogram.display()
         this.scene.popMatrix()
 
         //small triangle 1
         this.scene.pushMatrix()
         this.scene.translate(-1, -2, 0)
-        this.trianglePurpleMaterial.apply()
-        this.striangle.display()
+        this.tMaterial.apply()
+        this.s1triangle.display()
         this.scene.popMatrix()
 
         //small triangle 2
         this.scene.pushMatrix()
         this.scene.rotate(90 * Math.PI / 180, 0, 0, 1)
         this.scene.translate(2, -1, 0)
-        this.triangleRedMaterial.apply()
-        this.striangle.display()
+        this.tMaterial.apply()
+        this.s2triangle.display()
         this.scene.popMatrix()
 
         //big triangle 1
         this.scene.pushMatrix()
         this.scene.rotate(90 * Math.PI / 180, 0, 0, 1)
-        this.triangleOrangeMaterial.apply()
-        this.btriangle.display()
+        this.tMaterial.apply()
+        this.b1triangle.display()
         this.scene.popMatrix()
 
         //big triangle 2
         this.scene.pushMatrix()
         this.scene.rotate(-90 * Math.PI / 180, 0, 0, 1)
-        this.triangleBlueMaterial.apply()
-        this.btriangle.display()
+        this.tMaterial.apply()
+        this.b2triangle.display()
         this.scene.popMatrix()
 
     }
