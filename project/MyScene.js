@@ -1,4 +1,5 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
+import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
 
@@ -24,18 +25,14 @@ export class MyScene extends CGFscene {
     this.gl.enable(this.gl.CULL_FACE);
     this.gl.depthFunc(this.gl.LEQUAL);
 
-    this.material = new CGFappearance(this);
-    this.material.setAmbient(0.1, 0.1, 0.1, 1);
-    this.material.setDiffuse(0.9, 0.9, 0.9, 1);
-    this.material.setSpecular(0.1, 0.1, 0.1, 1);
-    this.material.setShininess(10.0);
-    this.material.loadTexture('images/earth.jpg');
-    this.material.setTextureWrap('REPEAT', 'REPEAT');
+   
+    this.texture = new CGFtexture(this, 'images/pan2.jpg');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this, 30);
     this.sphere = new MySphere(this, 20, 20, 20);
+    this.panorama = new MyPanorama(this, this.texture);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -90,8 +87,9 @@ export class MyScene extends CGFscene {
         this.popMatrix();
     */
 
-    this.material.apply();
-    this.sphere.display();
+    //this.material.apply();
+    //this.sphere.display();
+    this.panorama.display();
 
 
     // ---- END Primitive drawing section

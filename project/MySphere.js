@@ -1,11 +1,12 @@
 import { CGFobject } from '../../lib/CGF.js';
 
 export class MySphere extends CGFobject {
-    constructor(scene, radius, slices, stacks) {
+    constructor(scene, radius, slices, stacks, invert = false) {
         super(scene);
         this.radius = radius;
         this.slices = slices;
         this.stacks = stacks;
+        this.invert = invert;
         this.initBuffers();
     }
 
@@ -47,8 +48,13 @@ export class MySphere extends CGFobject {
             }
         }
 
+        if (this.invert) {
+            this.indices.reverse();
+            this.normals = this.normals.map(n => -n);
+        }
+
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
-        this.enableNormalViz();
+        //this.enableNormalViz();
     }
 }
