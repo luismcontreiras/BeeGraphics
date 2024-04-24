@@ -2,6 +2,8 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } fr
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
+import { MyFlower } from "./flower/MyFlower.js";
+
 
 /**
  * MyScene
@@ -25,13 +27,14 @@ export class MyScene extends CGFscene {
     this.gl.enable(this.gl.CULL_FACE);
     this.gl.depthFunc(this.gl.LEQUAL);
 
-   
+
     this.texture = new CGFtexture(this, 'images/pan2.jpg');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this, 30);
-    this.sphere = new MySphere(this, 20, 20, 20);
+    this.sphere = new MySphere(this, 20, 20, 20, false);
+    this.flower = new MyFlower(this);
     this.panorama = new MyPanorama(this, this.texture);
 
     //Objects connected to MyInterface
@@ -90,6 +93,7 @@ export class MyScene extends CGFscene {
     //this.material.apply();
     //this.sphere.display();
     this.panorama.display();
+    //this.flower.display();
 
 
     // ---- END Primitive drawing section
