@@ -3,8 +3,9 @@ import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
 import { MyFlower } from "./flower/MyFlower.js";
-import { MyRock } from "./MyRock.js";
-import { MyRockSet } from "./MyRockSet.js";
+import { MyRock } from "./rocks/MyRock.js";
+import { MyRockSet } from "./rocks/MyRockSet.js";
+import { MyBee } from "./bee/MyBee.js";
 
 
 /**
@@ -41,7 +42,8 @@ export class MyScene extends CGFscene {
     this.flower = new MyFlower(this);
     this.panorama = new MyPanorama(this, this.texture);
     this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
-    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
+    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0);
+    this.bee = new MyBee(this);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -109,10 +111,15 @@ export class MyScene extends CGFscene {
     this.plane.display();
     this.popMatrix();
 
-    this.pushMatrix();
+    //this.pushMatrix();
     //this.translate(0, -100, 0);
-    this.rockset.display();
-    this.popMatrix();
+    //this.rockset.display();
+    //this.popMatrix();
+
+    //this.pushMatrix();
+    this.bee.display();
+    //this.popMatrix();
+
     
 
 
