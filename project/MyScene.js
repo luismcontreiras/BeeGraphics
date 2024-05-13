@@ -3,6 +3,8 @@ import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
 import { MyFlower } from "./flower/MyFlower.js";
+import { MyRock } from "./MyRock.js";
+import { MyRockSet } from "./MyRockSet.js";
 
 
 /**
@@ -29,6 +31,8 @@ export class MyScene extends CGFscene {
 
 
     this.texture = new CGFtexture(this, 'images/pan2.jpg');
+    this.planeTexture = new CGFtexture(this, 'images/grass.jpg');
+    this.rocksTexture = new CGFtexture(this, 'images/rock.jpg');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this);
@@ -36,6 +40,8 @@ export class MyScene extends CGFscene {
     this.sphere = new MySphere(this, 20, 20, 20, false);
     this.flower = new MyFlower(this);
     this.panorama = new MyPanorama(this, this.texture);
+    this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
+    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -65,6 +71,14 @@ export class MyScene extends CGFscene {
     this.setSpecular(0.2, 0.4, 0.8, 1.0);
     this.setShininess(10.0);
   }
+
+  initMaterials() {
+    this.planeMaterial = new CGFappearance(this.scene);
+    this.planeMaterial.setAmbient(0, 0, 0, 1.0);
+    this.planeMaterial.setSpecular(1, 0, 0, 1.0);
+    this.planeMaterial.setShininess(10.0);
+    this.planeMaterial.loadTexture('images/grass.jpg');
+  }
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -80,20 +94,26 @@ export class MyScene extends CGFscene {
     if (this.displayAxis) this.axis.display();
 
     // ---- BEGIN Primitive drawing section
-    /*
-        this.pushMatrix();
-        this.appearance.apply();
-        this.translate(0, -100, 0);
-        this.scale(400, 400, 400);
-        this.rotate(-Math.PI / 2.0, 1, 0, 0);
-        this.plane.display();
-        this.popMatrix();
-    */
-
+    
     //this.material.apply();
     //this.sphere.display();
     this.panorama.display();
     //this.flower.display();
+
+    this.pushMatrix();
+    //this.planeMaterial.apply();
+    this.planeTexture.bind();
+    this.translate(0, -100, 0);
+    this.scale(400, 400, 400);
+    this.rotate(-Math.PI / 2.0, 1, 0, 0);
+    this.plane.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    //this.translate(0, -100, 0);
+    this.rockset.display();
+    this.popMatrix();
+    
 
 
     // ---- END Primitive drawing section

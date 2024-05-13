@@ -23,6 +23,7 @@ export class MyPlane extends CGFobject {
 		this.q = (this.maxS - this.minS) / this.nrDivs;
 		this.w = (this.maxT - this.minT) / this.nrDivs;
 		this.initBuffers();
+
 	}
 	initBuffers() {
 		// Generate vertices, normals, and texCoords
@@ -67,7 +68,6 @@ export class MyPlane extends CGFobject {
 	{ 
 		this.primitiveType=this.scene.gl.LINES;
 	};
-
 }
 
 
