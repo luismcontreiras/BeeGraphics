@@ -32,6 +32,7 @@ export class MyLeg extends CGFobject {
         this.segments.forEach((segment, index) => {
             this.scene.pushMatrix();
             this.scene.translate(0, 0, index * this.segmentHeight); // Translate along z-axis
+            
             segment.display();
             this.scene.popMatrix();
         });

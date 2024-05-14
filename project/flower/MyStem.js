@@ -1,11 +1,12 @@
 import { CGFobject } from '../../lib/CGF.js';
 
 export class MyStem extends CGFobject {
-    constructor(scene, slices, stacks) {
+    constructor(scene, radius, slices, stacks) {
         super(scene);
 
         this.slices = slices;
         this.stacks = stacks;
+        this.radius = radius;
 
         this.initBuffers();
     }
@@ -20,9 +21,10 @@ export class MyStem extends CGFobject {
 
         // Vertices
         for (var j = 0; j <= this.stacks; j++) {
+            var radius = this.radius;
             for (var i = 0; i < this.slices; i++) {
-                var x = Math.cos(ang);
-                var y = Math.sin(ang);
+                var x = radius * Math.cos(ang);
+                var y = radius * Math.sin(ang);
                 this.vertices.push(x, y, j);
 
                 this.normals.push(x, y, 0);

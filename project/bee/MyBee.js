@@ -3,6 +3,7 @@ import { MySphere } from '../MySphere.js';
 import { MyEllipsoid } from '../bee/MyEllipsoid.js';
 import { MyLeg } from '../bee/MyLeg.js';
 import { MyWing } from '../bee/MyWing.js';
+import { MyCylinder } from '../bee/MyCylinder.js';
 
 export class MyBee extends CGFobject {
     constructor(scene) {
@@ -10,7 +11,6 @@ export class MyBee extends CGFobject {
 
         this.headRadius = 0.4;
         this.eyeRadius = 0.1; 
-        this.eyeOffset = 0.25;
 
         this.thoraxRadiusX = 0.4; 
         this.thoraxRadiusY = 0.3; 
@@ -52,8 +52,8 @@ export class MyBee extends CGFobject {
 
         // For Yellow
         this.headMaterial = new CGFappearance(this.scene);
-        this.headMaterial.setAmbient(1.0, 1.0, 0.0, 1.0); // Yellow ambient color
-        this.headMaterial.setDiffuse(1.0, 1.0, 0.0, 1.0); // Yellow diffuse color
+        this.headMaterial.setAmbient(1.0, 0.8, 0.0, 1.0); // Orange-yellow ambient color
+        this.headMaterial.setDiffuse(1.0, 0.8, 0.0, 1.0); // Orange-yellow diffuse color
         this.headMaterial.setSpecular(0.2, 0.2, 0.2, 1.0); // Dark gray specular color
         this.headMaterial.setShininess(10.0); // Shininess level
 
@@ -64,6 +64,8 @@ export class MyBee extends CGFobject {
         this.headMaterial.setSpecular(0.2, 0.2, 0.2, 1.0); // Dark gray specular color
         this.headMaterial.setShininess(10.0); // Shininess level
         */
+
+        this.headPosition = [0, 0, 0];
 
     }
 
@@ -79,12 +81,12 @@ export class MyBee extends CGFobject {
         this.eyeMaterial.setSpecular(0.0, 0.0, 0.0, 1.0); // Black specular color (no shininess)
 
         // Calculate positions for the eyes relative to the head
-        const eyeY = this.headRadius - this.eyeOffset;
+        const eyeY = this.headRadius - 0.4;
         const eyeXOffset = 0.2; // Horizontal offset between the eyes
         const eyeZOffset = 0.3; // Depth offset of the eyes
 
-        this.leftEyePosition = [-eyeXOffset, eyeY, eyeZOffset];
-        this.rightEyePosition = [eyeXOffset, eyeY, eyeZOffset];
+        this.leftEyePosition = [this.headPosition[0] - eyeXOffset, this.headPosition[1] + eyeY, this.headPosition[2] + eyeZOffset];
+        this.rightEyePosition = [this.headPosition[0] + eyeXOffset, this.headPosition[1] + eyeY,  this.headPosition[2] + eyeZOffset];
     }
 
     initThorax() {
@@ -93,8 +95,8 @@ export class MyBee extends CGFobject {
 
         // Define the material for the thorax (yellow color)
         this.thoraxMaterial = new CGFappearance(this.scene);
-        this.thoraxMaterial.setAmbient(1.0, 1.0, 0.0, 1.0); // Yellow ambient color
-        this.thoraxMaterial.setDiffuse(1.0, 1.0, 0.0, 1.0); // Yellow diffuse color
+        this.thoraxMaterial.setAmbient(1.0, 0.8, 0.0, 1.0); // Orange-yellow ambient color
+        this.thoraxMaterial.setDiffuse(1.0, 0.8, 0.0, 1.0); // Orange-yellow diffuse color
         this.thoraxMaterial.setSpecular(0.2, 0.2, 0.2, 1.0); // Dark gray specular color
         this.thoraxMaterial.setShininess(10.0); // Shininess level
 
@@ -104,7 +106,7 @@ export class MyBee extends CGFobject {
         const thoraxY = this.headRadius - thoraxOffset; // Position the thorax below the head
         const thoraxZ = -this.headRadius - thoraxOffsetz; 
 
-        this.thoraxPosition = [0, thoraxY, thoraxZ];
+        this.thoraxPosition = [0, this.headPosition[1] + thoraxY, this.headPosition[2] + thoraxZ];
     }
 
     initAbdomen() {
@@ -113,8 +115,8 @@ export class MyBee extends CGFobject {
 
         // Define the material for the abdomen (blue color)
         this.abdomenMaterial = new CGFappearance(this.scene);
-        this.abdomenMaterial.setAmbient(1.0, 1.0, 0.0, 1.0); // Yellow ambient color
-        this.abdomenMaterial.setDiffuse(1.0, 1.0, 0.0, 1.0); // Yellow diffuse color
+        this.abdomenMaterial.setAmbient(1.0, 0.8, 0.0, 1.0); // Orange-yellow ambient color
+        this.abdomenMaterial.setDiffuse(1.0, 0.8, 0.0, 1.0); // Orange-yellow diffuse color
         this.abdomenMaterial.setSpecular(0.2, 0.2, 0.2, 1.0); // Dark gray specular color
         this.abdomenMaterial.setShininess(10.0); // Shininess level
 
@@ -128,37 +130,62 @@ export class MyBee extends CGFobject {
 
     initWings() {
         // Create wings
-        this.leftWing = new MyWing(this.scene, this.wingWidth, this.wingHeight);
-        this.rightWing = new MyWing(this.scene, this.wingWidth, this.wingHeight);
+        this.leftWing = new MyEllipsoid(this.scene, 0.4, 0.2, 0,4, 20, 20);
+        this.rightWing = new MyEllipsoid(this.scene, 0.4, 0.2, 0,4, 20, 20);
+
+        this.wingMaterial = new CGFappearance(this.scene);
+        this.wingMaterial.setAmbient(0.2, 0.2, 0.2, 0.2); // Light blue ambient color with alpha (semi-transparent)
+        this.wingMaterial.setDiffuse(0.4, 0.4, 0.4, 0.4); // Light blue diffuse color with alpha (semi-transparent)
+        this.wingMaterial.setSpecular(0.6, 0.6, 0.6, 0.6); // Dark gray specular color
+        this.wingMaterial.setShininess(40.0); // Shininess level
+        this.wingMaterial.setEmission(0,0,0,0); 
+
+        
 
         // Position wings relative to the bee's body
-        this.leftWingPosition = [this.thoraxPosition[0] - 0.5, this.thoraxPosition[1], this.thoraxPosition[2]]; // Left wing position
-        this.rightWingPosition = [this.thoraxPosition[0] + 0.5, this.thoraxPosition[1], this.thoraxPosition[2]];
+        this.leftWingPosition = [this.thoraxPosition[0] - 0.7, this.thoraxPosition[1], this.thoraxPosition[2]]; // Left wing position
+        this.rightWingPosition = [this.thoraxPosition[0] + 0.7, this.thoraxPosition[1], this.thoraxPosition[2]];
     }
 
     initAntennae() {
-        // Define antennae (e.g., thin cylinders)
-        // Apply material and texture
-        // Use appropriate scaling and positioning
+        this.antennae = new MyEllipsoid(this.scene, 0.05, 0.05, 0.2, 20, 20);
+
+
+        const antennaeY = this.headRadius - 0.1; // Adjust vertical position
+        const antennaeX = this.headRadius * 0.5; // Adjust depth position
+
+        this.antennaePositionLeft = [this.headPosition[0] + antennaeX, this.headPosition[1] + antennaeY, this.headPosition[2] + this.headRadius];
+        this.antennaePositionRight = [this.headPosition[0] - antennaeX, this.headPosition[1] + antennaeY, this.headPosition[2] + this.headRadius];
+
     }
 
     initLegs() {
         // Initialize two pairs of legs for the bee
-        this.frontLegs = new MyLeg(this.scene, 5);
-        this.rearLegs = new MyLeg(this.scene, 4);
+        this.frontLegs = new MyLeg(this.scene, 3);
+        this.rearLegs = new MyLeg(this.scene, 3);
+
+        this.legMaterial = new CGFappearance(this.scene);
+        this.legMaterial.setAmbient(0.0, 0.0, 0.0, 1.0); // Black ambient color
+        this.legMaterial.setDiffuse(0.0, 0.0, 0.0, 1.0); // Black diffuse color
+        this.legMaterial.setSpecular(0.0, 0.0, 0.0, 1.0); // Black specular color (no shininess)
+        
 
         // Set positions for the legs relative to the body
-        this.frontLegPosition = [-0.3, -0.5, 0]; // Front legs position
-        this.rearLegPosition = [0.3, -0.5, 0]; // Rear legs position
+        this.frontLegPosition = [this.thoraxPosition[0] - 0.2, this.thoraxPosition[1] - 0.2, this.thoraxPosition[2]+0.05]; // Front legs position
+        this.frontLegPositionLeft = [this.thoraxPosition[0] + 0.2, this.thoraxPosition[1] - 0.2, this.thoraxPosition[2]+0.05]; // Front legs position
+        this.rearLegPosition = [this.thoraxPosition[0] - 0.2, this.thoraxPosition[1] - 0.2, this.thoraxPosition[2]-0.1]; // Rear legs position
+        this.rearLegPositionLeft = [this.thoraxPosition[0] + 0.2, this.thoraxPosition[1] - 0.2, this.thoraxPosition[2]-0.1]; // Rear legs position
+
     }
 
     display() {
+
         
 
         // Display the head
         this.scene.pushMatrix();
         this.headMaterial.apply();
-        this.scene.pushMatrix();
+        this.scene.translate(...this.headPosition);
         this.head.display();
         this.scene.popMatrix();
 
@@ -176,6 +203,19 @@ export class MyBee extends CGFobject {
         this.rightEye.display();
         this.scene.popMatrix();
 
+        // Display the antennae
+        this.scene.pushMatrix();
+        this.scene.translate(...this.antennaePositionLeft);
+        this.scene.rotate(-Math.PI * 0.25, 1, 0, 0);
+        this.antennae.display();
+        this.scene.popMatrix();
+
+        this.scene.pushMatrix();
+        this.scene.translate(...this.antennaePositionRight);
+        this.scene.rotate(-Math.PI * 0.25, 1, 0, 0);
+        this.antennae.display();
+        this.scene.popMatrix();
+
         // Display the thorax
         this.scene.pushMatrix();
         this.scene.translate(...this.thoraxPosition);
@@ -191,24 +231,56 @@ export class MyBee extends CGFobject {
         this.scene.popMatrix();
 
         // Display the legs
+        // Front Right
         this.scene.pushMatrix();
+        this.legMaterial.apply();
         this.scene.translate(...this.frontLegPosition);
+        this.scene.rotate(-Math.PI/4, 0,1,0);
+        this.scene.rotate(Math.PI * 0.25, 1,0,0);
         this.frontLegs.display();
         this.scene.popMatrix();
-
+        
+        // Front Left
         this.scene.pushMatrix();
+        this.legMaterial.apply();
+        this.scene.translate(...this.frontLegPositionLeft);
+        this.scene.rotate(Math.PI/4, 0,1,0);
+        this.scene.rotate(Math.PI * 0.25, 1,0,0);
+        this.frontLegs.display();
+        this.scene.popMatrix();
+        
+        // Back Right
+        this.scene.pushMatrix();
+        this.legMaterial.apply();
         this.scene.translate(...this.rearLegPosition);
+        this.scene.rotate(-Math.PI, 0,1,0);
+        this.scene.rotate(Math.PI * 0.25, 1,0,0);
+        this.rearLegs.display();
+        this.scene.popMatrix();
+        
+        // Back Left
+        this.scene.pushMatrix();
+        this.legMaterial.apply();
+        this.scene.translate(...this.rearLegPositionLeft);
+        this.scene.rotate(-Math.PI, 0,1,0);
+        this.scene.rotate(Math.PI * 0.25, 1,0,0);
         this.rearLegs.display();
         this.scene.popMatrix();
 
         // Display the wings
         this.scene.pushMatrix();
         this.scene.translate(...this.leftWingPosition);
+        this.scene.rotate(-Math.PI/3, 1,0,0);
+        this.wingMaterial.apply(); // Apply wing material
         this.leftWing.display();
         this.scene.popMatrix();
 
         this.scene.pushMatrix();
         this.scene.translate(...this.rightWingPosition);
+        this.scene.rotate(-Math.PI/3, 1,0,0);
+        this.wingMaterial.apply(); // Apply wing material
+        this.scene.gl.enable(this.scene.gl.BLEND);
+        this.scene.gl.blendFunc(this.scene.gl.SRC_ALPHA, this.scene.gl.ONE_MINUS_SRC_ALPHA);
         this.rightWing.display();
         this.scene.popMatrix();
     }
