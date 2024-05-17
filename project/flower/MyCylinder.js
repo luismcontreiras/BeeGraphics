@@ -1,15 +1,18 @@
-import { CGFobject, CGFappearance } from '../../lib/CGF.js';
+import { CGFobject, CGFappearance, CGFtexture } from '../../lib/CGF.js';
 
 export class MyCylinder extends CGFobject {
     constructor(scene, stacks, radius, color) {
         super(scene);
         this.stacks = stacks;
         this.radius = radius;
-        this.StemMaterial = new CGFappearance(this.scene);
-        this.StemMaterial.setAmbient(0.3, 0.3, 0.3, 1);
-        this.StemMaterial.setDiffuse(color[0], color[1], color[2], 1);
-        this.StemMaterial.setSpecular(0.5, 0.5, 0.5, 1);
-        this.StemMaterial.setShininess(10.0);
+        this.CylinderMaterial = new CGFappearance(this.scene);
+        this.CylinderTexture = new CGFtexture(this.scene, "./images/stem.jpg");
+        this.CylinderMaterial.setTexture(this.CylinderTexture);
+        this.CylinderMaterial.setTextureWrap('REPEAT', 'REPEAT');
+        this.CylinderMaterial.setAmbient(0.3, 0.3, 0.3, 1);
+        this.CylinderMaterial.setDiffuse(color[0], color[1], color[2], 1);
+        this.CylinderMaterial.setSpecular(0.5, 0.5, 0.5, 1);
+        this.CylinderMaterial.setShininess(10.0);
 
         this.initBuffers();
     }
@@ -18,6 +21,7 @@ export class MyCylinder extends CGFobject {
         this.vertices = [];
         this.indices = [];
         this.normals = [];
+        this.texCoords = [];
 
         var ang = 0;
         var alpha = (2 * Math.PI) / this.slices;
@@ -32,6 +36,8 @@ export class MyCylinder extends CGFobject {
                 this.vertices.push(x, y, j);
 
                 this.normals.push(x, y, 0);
+
+                this.texCoords.push(i / this.slices, j / this.stacks);
 
                 ang += alpha;
             }
@@ -55,7 +61,7 @@ export class MyCylinder extends CGFobject {
         this.initGLBuffers();
     }
     display() {
-        this.StemMaterial.apply();
+        this.CylinderMaterial.apply();
         super.display();
     }
 }

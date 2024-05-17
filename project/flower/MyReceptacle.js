@@ -1,10 +1,13 @@
-import { CGFobject, CGFappearance } from '../../lib/CGF.js';
+import { CGFobject, CGFappearance, CGFtexture } from '../../lib/CGF.js';
 
 export class MyReceptacle extends CGFobject {
     constructor(scene, radius, color) {
         super(scene);
         this.radius = radius;
         this.ReceptacleMaterial = new CGFappearance(this.scene);
+        this.ReceptacleTexture = new CGFtexture(this.scene, "./images/stem.jpg");
+        this.ReceptacleMaterial.setTexture(this.ReceptacleTexture);
+        this.ReceptacleMaterial.setTextureWrap('REPEAT', 'REPEAT');
         this.ReceptacleMaterial.setAmbient(color[0], color[1], color[2], 1.0);
         this.ReceptacleMaterial.setDiffuse(color[0], color[1], color[2], 1.0);
         this.ReceptacleMaterial.setSpecular(1.0, 1.0, 1.0, 1.0);
@@ -18,6 +21,7 @@ export class MyReceptacle extends CGFobject {
         this.vertices = [];
         this.indices = [];
         this.normals = [];
+        this.texCoords = [];
 
         // Generate vertices, normals and texture coordinates
         for (let i = 0; i <= this.stacks; i++) {
@@ -36,6 +40,7 @@ export class MyReceptacle extends CGFobject {
 
                 this.normals.push(x, y, z);
                 this.vertices.push(this.radius * x, this.radius * y, this.radius * z);
+                this.texCoords.push(j / this.slices, i / this.stacks);
             }
         }
 
