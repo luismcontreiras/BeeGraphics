@@ -2,8 +2,8 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } fr
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
-import { MyFlower } from "./flower/MyFlower.js";
 import { MyRock } from "./MyRock.js";
+import { MyGarden } from "./MyGarden.js";
 import { MyRockSet } from "./MyRockSet.js";
 
 
@@ -38,9 +38,9 @@ export class MyScene extends CGFscene {
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this, 30);
     this.sphere = new MySphere(this, 20, 20, 20, false);
-    this.flower = new MyFlower(this);
     this.panorama = new MyPanorama(this, this.texture);
     this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
+    this.garden = new MyGarden(this);
     this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
 
     //Objects connected to MyInterface
@@ -94,16 +94,17 @@ export class MyScene extends CGFscene {
     if (this.displayAxis) this.axis.display();
 
     // ---- BEGIN Primitive drawing section
-    
+
     //this.material.apply();
     //this.sphere.display();
     this.panorama.display();
-    //this.flower.display();
+    this.pushMatrix();
+    this.garden.display();
+    this.popMatrix();
 
     this.pushMatrix();
     //this.planeMaterial.apply();
     this.planeTexture.bind();
-    this.translate(0, -100, 0);
     this.scale(400, 400, 400);
     this.rotate(-Math.PI / 2.0, 1, 0, 0);
     this.plane.display();
@@ -113,7 +114,7 @@ export class MyScene extends CGFscene {
     //this.translate(0, -100, 0);
     this.rockset.display();
     this.popMatrix();
-    
+
 
 
     // ---- END Primitive drawing section

@@ -1,20 +1,23 @@
-import { CGFobject } from '../../lib/CGF.js';
+import { CGFobject, CGFappearance } from '../../lib/CGF.js';
 
 export class MyReceptacle extends CGFobject {
-    constructor(scene, radius, slices, stacks, invert = false) {
+    constructor(scene, radius, color) {
         super(scene);
         this.radius = radius;
-        this.slices = slices;
-        this.stacks = stacks;
-        this.invert = invert;
+        this.ReceptacleMaterial = new CGFappearance(this.scene);
+        this.ReceptacleMaterial.setAmbient(color[0], color[1], color[2], 1.0);
+        this.ReceptacleMaterial.setDiffuse(color[0], color[1], color[2], 1.0);
+        this.ReceptacleMaterial.setSpecular(1.0, 1.0, 1.0, 1.0);
+        this.ReceptacleMaterial.setShininess(10.0);
         this.initBuffers();
     }
 
     initBuffers() {
+        this.stacks = 50;
+        this.slices = 50;
         this.vertices = [];
         this.indices = [];
         this.normals = [];
-        this.texCoords = [];
 
         // Generate vertices, normals and texture coordinates
         for (let i = 0; i <= this.stacks; i++) {
@@ -33,7 +36,6 @@ export class MyReceptacle extends CGFobject {
 
                 this.normals.push(x, y, z);
                 this.vertices.push(this.radius * x, this.radius * y, this.radius * z);
-                this.texCoords.push(1 - j / this.slices, i / this.stacks);
             }
         }
 
@@ -48,13 +50,12 @@ export class MyReceptacle extends CGFobject {
             }
         }
 
-        if (this.invert) {
-            this.indices.reverse();
-            this.normals = this.normals.map(n => -n);
-        }
-
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
         //this.enableNormalViz();
+    }
+    display() {
+        this.ReceptacleMaterial.apply();
+        super.display();
     }
 }

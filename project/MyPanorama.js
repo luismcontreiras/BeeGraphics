@@ -10,7 +10,7 @@ export class MyPanorama extends CGFobject {
         this.material.setEmission(1, 1, 1, 1);
         this.material.setTexture(texture)
 
-        this.sphere = new MySphere(scene, 200, 50, 50, true);
+        this.sphere = new MySphere(scene, 500, 50, 50, true);
     }
 
     display() {

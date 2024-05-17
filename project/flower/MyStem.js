@@ -1,51 +1,55 @@
-import { CGFobject } from '../../lib/CGF.js';
+import { CGFobject, CGFappearance } from '../../lib/CGF.js';
+import { MyCylinder } from './MyCylinder.js';
+import { MyLeaf } from './MyLeaf.js';
 
 export class MyStem extends CGFobject {
-    constructor(scene, slices, stacks) {
+    constructor(scene, stacks, radius, color) {
         super(scene);
-
-        this.slices = slices;
         this.stacks = stacks;
-
+        this.radius = radius;
+        this.color = color;
+        this.BranchMaterial = new CGFappearance(this.scene);
+        this.BranchMaterial.setAmbient(0.3, 0.3, 0.3, 1);
+        this.BranchMaterial.setDiffuse(color[0], color[1], color[2], 1);
+        this.BranchMaterial.setSpecular(0.5, 0.5, 0.5, 1);
+        this.BranchMaterial.setShininess(10.0);
+        this.stems = [];
+        this.leafs = [];
+        let inverted = false;
+        for (let i = 0; i < stacks.length; i++) {
+            this.stems.push(new MyCylinder(this.scene, stacks[i], radius, color));
+            this.leafs.push(new MyLeaf(this.scene, 5, 0.2, color, 1.5, stacks[i], inverted));
+            inverted = !inverted;
+        }
         this.initBuffers();
     }
-
-    initBuffers() {
-        this.vertices = [];
-        this.indices = [];
-        this.normals = [];
-
-        var ang = 0;
-        var alpha = (2 * Math.PI) / this.slices;
-
-        // Vertices
-        for (var j = 0; j <= this.stacks; j++) {
-            for (var i = 0; i < this.slices; i++) {
-                var x = Math.cos(ang);
-                var y = Math.sin(ang);
-                this.vertices.push(x, y, j);
-
-                this.normals.push(x, y, 0);
-
-                ang += alpha;
-            }
+    display() {
+        let angle = -10;
+        let angle_diff = 0.2;
+        let distance = 0;
+        this.BranchMaterial.apply();
+        this.scene.pushMatrix();
+        this.stems[0].display();
+        this.leafs[0].display();
+        this.scene.popMatrix();
+        distance += this.stacks[0];
+        for (let i = 1; i < this.stacks.length - 1; i++) {
+            this.scene.pushMatrix();
+            this.scene.translate(angle_diff, 0, distance);
+            this.scene.rotate(angle * Math.PI / 180, 0, 1, 0);
+            this.stems[i].display();
+            this.scene.popMatrix();
+            this.scene.pushMatrix();
+            this.scene.translate(0, 0, distance);
+            this.leafs[i].display();
+            this.scene.popMatrix();
+            angle = -angle;
+            angle_diff = -angle_diff;
+            distance += this.stacks[i];
         }
-
-        // Índices
-        for (var j = 0; j < this.stacks; j++) {
-            for (var i = 0; i < this.slices; i++) {
-                var base = j * this.slices + i;
-                var next = base + this.slices;
-
-                this.indices.push(base, next, (base + 1) % this.slices + j * this.slices);
-                this.indices.push(next, (next + 1) % this.slices + (j + 1) * this.slices, (base + 1) % this.slices + j * this.slices);
-
-                this.indices.push((base + 1) % this.slices + j * this.slices, next, base);
-                this.indices.push((base + 1) % this.slices + j * this.slices, (next + 1) % this.slices + (j + 1) * this.slices, next);
-            }
-        }
-
-        this.primitiveType = this.scene.gl.TRIANGLES;
-        this.initGLBuffers();
+        this.scene.pushMatrix();
+        this.scene.translate(angle_diff, 0, distance);
+        this.stems[this.stems.length - 1].display();
+        this.scene.popMatrix();
     }
 }
