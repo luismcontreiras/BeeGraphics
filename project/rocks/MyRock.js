@@ -58,7 +58,7 @@ export class MyRock extends CGFobject {
 
         // Generate indices for triangles
         for (let i = 0; i < this.stacks; i++) {
-            for (let j = 0; j < this.slices+1; j++) {
+            for (let j = 0; j < this.slices + 1; j++) {
                 let first = (i * (this.slices + 1)) + j;
                 let second = first + this.slices + 1;
 
