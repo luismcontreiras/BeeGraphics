@@ -81,6 +81,19 @@ export class MyScene extends CGFscene {
     this.planeMaterial.setShininess(10.0);
     this.planeMaterial.loadTexture('images/grass.jpg');
   }
+
+  animate() {
+    let currentTime = Date.now();
+    if (this.previousTime) {
+        let deltaTime = (currentTime - this.previousTime) / 1000; 
+        this.bee.update(deltaTime);
+    }
+    this.previousTime = currentTime;
+
+    // Request the next frame
+    requestAnimationFrame(this.animate.bind(this));
+}
+
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -115,13 +128,12 @@ export class MyScene extends CGFscene {
     //this.translate(0, -100, 0);
     //this.rockset.display();
     //this.popMatrix();
-
-    //this.pushMatrix();
-    this.bee.display();
-    //this.popMatrix();
-
     
+    this.pushMatrix();
+    this.bee.display();
+    this.popMatrix();
 
+    this.animate()
 
     // ---- END Primitive drawing section
   }
