@@ -35,6 +35,13 @@ export class MyScene extends CGFscene {
     this.planeTexture = new CGFtexture(this, 'images/grass.jpg');
     this.rocksTexture = new CGFtexture(this, 'images/rock.jpg');
 
+    this.planeMaterial = new CGFappearance(this);
+    this.planeMaterial.setAmbient(0.3, 0.3, 0.3, 1);
+    this.planeMaterial.setDiffuse(1, 1, 1, 1);
+    this.planeMaterial.setSpecular(0.0, 0.0, 0.0, 1);
+    this.planeMaterial.setShininess(10.0);
+    this.planeMaterial.loadTexture('images/grass.jpg');
+
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this, 30);
@@ -74,14 +81,6 @@ export class MyScene extends CGFscene {
     this.setSpecular(0.2, 0.4, 0.8, 1.0);
     this.setShininess(10.0);
   }
-
-  initMaterials() {
-    this.planeMaterial = new CGFappearance(this.scene);
-    this.planeMaterial.setAmbient(0, 0, 0, 1.0);
-    this.planeMaterial.setSpecular(1, 0, 0, 1.0);
-    this.planeMaterial.setShininess(10.0);
-    this.planeMaterial.loadTexture('images/grass.jpg');
-  }
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -105,23 +104,27 @@ export class MyScene extends CGFscene {
     this.garden.display();
     this.popMatrix();
 
-    //this.pushMatrix();
-    //this.planeTexture.bind();
-    //this.scale(400, 400, 400);
-    //this.rotate(-Math.PI / 2.0, 1, 0, 0);
-    //this.plane.display();
-    //this.popMatrix();
-
-    //this.pushMatrix();
-    //this.translate(0, -100, 0);
-    //this.rockset.display();
-    //this.popMatrix();
     this.pushMatrix();
+    this.planeMaterial.apply();
+    this.scale(400, 400, 400);
+    this.rotate(-Math.PI / 2.0, 1, 0, 0);
+    this.plane.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    this.translate(0, 100, 0);
+    this.rockset.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    this.scale(30, 30, 30);
+    this.translate(-2.5, 0.75, -2.5);
     this.hive.display();
     this.popMatrix();
 
     this.pushMatrix();
     this.translate(0, 50, 0);
+    this.scale(5, 5, 5);
     this.bee.display();
     this.popMatrix();
 
