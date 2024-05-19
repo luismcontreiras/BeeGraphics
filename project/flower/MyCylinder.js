@@ -1,18 +1,11 @@
 import { CGFobject, CGFappearance, CGFtexture } from '../../lib/CGF.js';
 
 export class MyCylinder extends CGFobject {
-    constructor(scene, stacks, radius, color) {
+    constructor(scene, stacks, radius, CylinderMaterial) {
         super(scene);
         this.stacks = stacks;
         this.radius = radius;
-        this.CylinderMaterial = new CGFappearance(this.scene);
-        this.CylinderTexture = new CGFtexture(this.scene, "./images/stem.jpg");
-        this.CylinderMaterial.setTexture(this.CylinderTexture);
-        this.CylinderMaterial.setTextureWrap('REPEAT', 'REPEAT');
-        this.CylinderMaterial.setAmbient(0.3, 0.3, 0.3, 1);
-        this.CylinderMaterial.setDiffuse(color[0], color[1], color[2], 1);
-        this.CylinderMaterial.setSpecular(0.5, 0.5, 0.5, 1);
-        this.CylinderMaterial.setShininess(10.0);
+        this.CylinderMaterial = CylinderMaterial;
 
         this.initBuffers();
     }

@@ -3,25 +3,18 @@ import { MyTriangle } from "./MyTriangle.js";
 import { MyCylinder } from "./MyCylinder.js";
 
 export class MyLeaf extends CGFobject {
-    constructor(scene, stacks, radius, color, leaf_height, stem_height, invert = false) {
+    constructor(scene, stacks, radius, leaf_height, stem_height, invert = false, CylinderMaterial, LeafMaterial) {
         super(scene);
         this.stacks = stacks;
         this.radius = radius;
-        this.color = color;
         this.leaf_height = leaf_height;
         this.stem_height = stem_height;
         this.invert = invert;
+        this.CylinderMaterial = CylinderMaterial;
+        this.LeafMaterial = LeafMaterial;
         this.triangle1 = new MyTriangle(this.scene, leaf_height);
         this.triangle2 = new MyTriangle(this.scene, leaf_height);
-        this.cylinder = new MyCylinder(this.scene, this.stacks, this.radius, this.color);
-        this.LeafMaterial = new CGFappearance(this.scene);
-        this.LeafTexture = new CGFtexture(this.scene, "./images/leaf.jpg");
-        this.LeafMaterial.setTexture(this.LeafTexture);
-        this.LeafMaterial.setTextureWrap('REPEAT', 'REPEAT');
-        this.LeafMaterial.setAmbient(0.3, 0.3, 0.3, 1);
-        this.LeafMaterial.setDiffuse(color[0], color[1], color[2], 1);
-        this.LeafMaterial.setSpecular(0.5, 0.5, 0.5, 1);
-        this.LeafMaterial.setShininess(10.0);
+        this.cylinder = new MyCylinder(this.scene, this.stacks, this.radius, this.CylinderMaterial);
     }
 
     display() {

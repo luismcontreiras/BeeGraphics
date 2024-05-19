@@ -50,9 +50,11 @@ function getRandomFlowerAttributes() {
 export class MyGarden extends CGFobject {
     constructor(scene) {
         super(scene);
+
         this.flowers = [];
         for (let i = 0; i < 50; i++) {
             let [outer_radius, petal_count, petal_color, receptacle_radius, receptacle_color, stem_stacks, stem_total, stem_radius, stem_color, leaf_color] = getRandomFlowerAttributes();
+
             this.flowers.push(new MyFlower(this.scene, outer_radius, petal_count, petal_color, receptacle_radius, receptacle_color, stem_stacks, stem_total, stem_radius, stem_color, leaf_color));
         }
     }

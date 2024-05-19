@@ -101,9 +101,9 @@ export class MyScene extends CGFscene {
     //this.material.apply();
     //this.sphere.display();
     this.panorama.display();
-    //this.pushMatrix();
-    //this.garden.display();
-    //this.popMatrix();
+    this.pushMatrix();
+    this.garden.display();
+    this.popMatrix();
 
     //this.pushMatrix();
     //this.planeTexture.bind();
