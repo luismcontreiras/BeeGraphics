@@ -6,8 +6,20 @@ import { MyWing } from '../bee/MyWing.js';
 import { MyCylinder } from '../bee/MyCylinder.js';
 
 export class MyBee extends CGFobject {
-    constructor(scene) {
+    constructor(scene, x, y, z, orientation, velocity = 0) {
         super(scene);
+
+        this.x = x;
+        this.y = y;
+        this.z = z;
+
+        this.orientation = orientation;
+
+        this.velocity = velocity;
+        this.lastUpdateTime = 0;
+
+        this.scaleFactor = 1;
+        this.speedFactor = 1;
 
         this.headRadius = 0.4;
         this.eyeRadius = 0.1; 
@@ -190,9 +202,22 @@ export class MyBee extends CGFobject {
         this.flightTime += t;
         this.wingFlapTime += t;
 
+        this.x += this.velocity * t * -Math.sin(-this.orientation);
+        this.z += this.velocity * t * Math.cos(this.orientation);
     }
 
+   
+
     display() {
+
+        
+        this.scene.pushMatrix();
+        this.scene.translate(this.x, this.y, this.z);
+
+        this.scene.rotate(this.orientation, 0, 1, 0);
+        this.scene.scale(this.scaleFactor, this.scaleFactor, this.scaleFactor);
+
+
 
         const oscillationAmplitude = 0.2;
         const flightOffsetY = Math.sin(this.flightTime * 2 * Math.PI) * oscillationAmplitude;
@@ -325,5 +350,23 @@ export class MyBee extends CGFobject {
         this.scene.gl.blendFunc(this.scene.gl.SRC_ALPHA, this.scene.gl.ONE_MINUS_SRC_ALPHA);
         this.rightWing.display();
         this.scene.popMatrix();
+
+        this.scene.popMatrix();
+    }
+
+    turn(v) {
+        this.orientation += v * this.speedFactor;
+    }
+
+    accelerate(v) {
+        this.velocity = Math.max(0, this.velocity + v * this.speedFactor);
+    }
+
+    reset() {
+        this.x = 0;
+        this.y = 3;
+        this.z = 0;
+        this.orientation = 0;
+        this.velocity = 0;
     }
 }
