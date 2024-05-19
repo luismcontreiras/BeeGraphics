@@ -24,7 +24,7 @@ export class MyStem extends CGFobject {
         this.initBuffers();
     }
     display() {
-        let angle = -10;
+        let angle = -5;
         let angle_diff = 0.2;
         let distance = 0;
         this.BranchMaterial.apply();

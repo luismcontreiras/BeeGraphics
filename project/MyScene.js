@@ -5,7 +5,8 @@ import { MySphere } from "./MySphere.js";
 import { MyRock } from "./rocks/MyRock.js";
 import { MyRockSet } from "./rocks/MyRockSet.js";
 import { MyBee } from "./bee/MyBee.js";
-import { MyGarden } from "./MyGarden.js";
+import { MyGarden } from "./MyGarden.js"
+import { MyHive } from "./hive/MyHive.js"
 
 /**
  * MyScene
@@ -43,6 +44,7 @@ export class MyScene extends CGFscene {
     this.bee = new MyBee(this);
     this.garden = new MyGarden(this);
     this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
+    this.hive = new MyHive(this);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -99,26 +101,29 @@ export class MyScene extends CGFscene {
     //this.material.apply();
     //this.sphere.display();
     this.panorama.display();
-    this.pushMatrix();
-    this.garden.display();
-    this.popMatrix();
+    //this.pushMatrix();
+    //this.garden.display();
+    //this.popMatrix();
 
-    this.pushMatrix();
-    //this.planeMaterial.apply();
-    this.planeTexture.bind();
-    this.scale(400, 400, 400);
-    this.rotate(-Math.PI / 2.0, 1, 0, 0);
-    this.plane.display();
-    this.popMatrix();
+    //this.pushMatrix();
+    //this.planeTexture.bind();
+    //this.scale(400, 400, 400);
+    //this.rotate(-Math.PI / 2.0, 1, 0, 0);
+    //this.plane.display();
+    //this.popMatrix();
 
     //this.pushMatrix();
     //this.translate(0, -100, 0);
     //this.rockset.display();
     //this.popMatrix();
+    this.pushMatrix();
+    this.hive.display();
+    this.popMatrix();
 
-    //this.pushMatrix();
+    this.pushMatrix();
+    this.translate(0, 50, 0);
     this.bee.display();
-    //this.popMatrix();
+    this.popMatrix();
 
 
     // ---- END Primitive drawing section
