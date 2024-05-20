@@ -3,31 +3,26 @@ import { MyCylinder } from './MyCylinder.js';
 import { MyLeaf } from './MyLeaf.js';
 
 export class MyStem extends CGFobject {
-    constructor(scene, stacks, radius, color) {
+    constructor(scene, stacks, radius, CylinderMaterial, LeafMaterial) {
         super(scene);
         this.stacks = stacks;
         this.radius = radius;
-        this.color = color;
-        this.BranchMaterial = new CGFappearance(this.scene);
-        this.BranchMaterial.setAmbient(0.3, 0.3, 0.3, 1);
-        this.BranchMaterial.setDiffuse(color[0], color[1], color[2], 1);
-        this.BranchMaterial.setSpecular(0.5, 0.5, 0.5, 1);
-        this.BranchMaterial.setShininess(10.0);
+        this.CylinderMaterial = CylinderMaterial;
+        this.LeafMaterial = LeafMaterial;
         this.stems = [];
         this.leafs = [];
         let inverted = false;
         for (let i = 0; i < stacks.length; i++) {
-            this.stems.push(new MyCylinder(this.scene, stacks[i], radius, color));
-            this.leafs.push(new MyLeaf(this.scene, 5, 0.2, color, 1.5, stacks[i], inverted));
+            this.stems.push(new MyCylinder(this.scene, stacks[i], radius, CylinderMaterial));
+            this.leafs.push(new MyLeaf(this.scene, 5, 0.2, 1.5, stacks[i], inverted, CylinderMaterial, LeafMaterial));
             inverted = !inverted;
         }
         this.initBuffers();
     }
     display() {
-        let angle = -10;
+        let angle = -5;
         let angle_diff = 0.2;
         let distance = 0;
-        this.BranchMaterial.apply();
         this.scene.pushMatrix();
         this.stems[0].display();
         this.leafs[0].display();

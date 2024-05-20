@@ -1,17 +1,10 @@
 import { CGFobject, CGFappearance, CGFtexture } from '../../lib/CGF.js';
 
 export class MyReceptacle extends CGFobject {
-    constructor(scene, radius, color) {
+    constructor(scene, radius, ReceptacleMaterial) {
         super(scene);
         this.radius = radius;
-        this.ReceptacleMaterial = new CGFappearance(this.scene);
-        this.ReceptacleTexture = new CGFtexture(this.scene, "./images/stem.jpg");
-        this.ReceptacleMaterial.setTexture(this.ReceptacleTexture);
-        this.ReceptacleMaterial.setTextureWrap('REPEAT', 'REPEAT');
-        this.ReceptacleMaterial.setAmbient(color[0], color[1], color[2], 1.0);
-        this.ReceptacleMaterial.setDiffuse(color[0], color[1], color[2], 1.0);
-        this.ReceptacleMaterial.setSpecular(1.0, 1.0, 1.0, 1.0);
-        this.ReceptacleMaterial.setShininess(10.0);
+        this.ReceptacleMaterial = ReceptacleMaterial;
         this.initBuffers();
     }
 

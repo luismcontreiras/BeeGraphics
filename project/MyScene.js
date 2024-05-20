@@ -2,12 +2,11 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } fr
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
-import { MyFlower } from "./flower/MyFlower.js";
 import { MyRock } from "./rocks/MyRock.js";
 import { MyRockSet } from "./rocks/MyRockSet.js";
 import { MyBee } from "./bee/MyBee.js";
-import { MyGarden } from "./MyGarden.js";
-
+import { MyGarden } from "./MyGarden.js"
+import { MyHive } from "./hive/MyHive.js"
 
 /**
  * MyScene
@@ -37,15 +36,23 @@ export class MyScene extends CGFscene {
     this.planeTexture = new CGFtexture(this, 'images/grass.jpg');
     this.rocksTexture = new CGFtexture(this, 'images/rock.jpg');
 
+    this.planeMaterial = new CGFappearance(this);
+    this.planeMaterial.setAmbient(0.3, 0.3, 0.3, 1);
+    this.planeMaterial.setDiffuse(1, 1, 1, 1);
+    this.planeMaterial.setSpecular(0.0, 0.0, 0.0, 1);
+    this.planeMaterial.setShininess(10.0);
+    this.planeMaterial.loadTexture('images/grass.jpg');
+
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.plane = new MyPlane(this, 30);
     this.sphere = new MySphere(this, 20, 20, 20, false);
     this.panorama = new MyPanorama(this, this.texture);
     this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
-    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0);
-    this.bee = new MyBee(this, 0, 5, 0, 0, 0);
+    this.bee = new MyBee(this);
     this.garden = new MyGarden(this);
+    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
+    this.hive = new MyHive(this);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -74,14 +81,6 @@ export class MyScene extends CGFscene {
     this.setDiffuse(0.2, 0.4, 0.8, 1.0);
     this.setSpecular(0.2, 0.4, 0.8, 1.0);
     this.setShininess(10.0);
-  }
-
-  initMaterials() {
-    this.planeMaterial = new CGFappearance(this.scene);
-    this.planeMaterial.setAmbient(0, 0, 0, 1.0);
-    this.planeMaterial.setSpecular(1, 0, 0, 1.0);
-    this.planeMaterial.setShininess(10.0);
-    this.planeMaterial.loadTexture('images/grass.jpg');
   }
 
 
@@ -169,18 +168,31 @@ export class MyScene extends CGFscene {
     this.popMatrix();
 
     this.pushMatrix();
-    //this.planeMaterial.apply();
-    this.planeTexture.bind();
+    this.planeMaterial.apply();
     this.scale(400, 400, 400);
     this.rotate(-Math.PI / 2.0, 1, 0, 0);
     this.plane.display();
     this.popMatrix();
+
+    this.pushMatrix();
+    this.translate(0, 100, 0);
+    this.rockset.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    this.scale(30, 30, 30);
+    this.translate(-2.5, 0.75, -2.5);
+    this.hive.display();
+    this.popMatrix();
+
+
     
     this.pushMatrix();
     this.bee.display();
     this.popMatrix();
 
     this.animate()
+
 
     // ---- END Primitive drawing section
   }
