@@ -18,25 +18,37 @@ export class MyRockSet {
     }
 
     generateRocks() {
+        let layer = 1;
+        let count = 0;
+        let separation = (this.maxSeparation + this.minSeparation) / 2;
+
         for (let i = 0; i < this.rockCount; i++) {
+            if (count >= (layer + 1) * (layer + 1)) {
+                layer++;
+                count = 0;
+            }
+            
+            let perRow = layer + 1;
+            let row = Math.floor(count / perRow);
+            let col = count % perRow;
+            
+            let x = (col - layer / 2) * separation;
+            let z = (row - layer / 2) * separation;
+            
             let radius = this.minRadius + Math.random() * (this.maxRadius - this.minRadius);
             let displacementFactor = this.minDisplacement + Math.random() * (this.maxDisplacement - this.minDisplacement);
-            let scale = this.minScale + Math.random() * (this.maxScale - this.minScale); // Random scale factor
-            let x, z;
-
-            // Generate random position with separation
-            do {
-                x = Math.random() * 50 - 25; // Random x position within a range
-                z = Math.random() * 50 - 25; // Random z position within a range
-            } while (this.isOverlapping(x, z));
-
+            let scale = this.minScale + Math.random() * (this.maxScale - this.minScale);
+            
             let rock = new MyRock(this.scene, radius * scale, 20, 20, displacementFactor);
-
-            rock.position = [x, 0, z];
+            
+            let totalLayers = Math.floor(Math.sqrt(this.rockCount)); // Calculate total layers based on rockCount
+            rock.position = [x, (totalLayers - layer) * separation, z]; // Subtract layer from totalLayers
+            
             rock.scaleFactor = scale;
-
-            // Store the rock in the array
+            
             this.rocks.push(rock);
+            
+            count++;
         }
     }
 

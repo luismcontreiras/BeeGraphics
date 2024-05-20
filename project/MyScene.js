@@ -51,7 +51,7 @@ export class MyScene extends CGFscene {
     this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
     this.bee = new MyBee(this);
     this.garden = new MyGarden(this);
-    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
+    this.rockset = new MyRockSet(this, 13, 1, 2, 0.2, 0.7, 1.7, 1.8, 5.0, 10.0); // Example parameters
     this.hive = new MyHive(this);
 
     //Objects connected to MyInterface
@@ -162,10 +162,10 @@ export class MyScene extends CGFscene {
 
     //this.material.apply();
     //this.sphere.display();
-    this.panorama.display();
-    this.pushMatrix();
-    this.garden.display();
-    this.popMatrix();
+    //this.panorama.display();
+    //this.pushMatrix();
+    //this.garden.display();
+    //this.popMatrix();
 
     this.pushMatrix();
     this.planeMaterial.apply();
@@ -175,23 +175,23 @@ export class MyScene extends CGFscene {
     this.popMatrix();
 
     this.pushMatrix();
-    this.translate(0, 100, 0);
+    this.translate(0, -5, 0);
     this.rockset.display();
     this.popMatrix();
 
-    this.pushMatrix();
-    this.scale(30, 30, 30);
-    this.translate(-2.5, 0.75, -2.5);
-    this.hive.display();
-    this.popMatrix();
+    //this.pushMatrix();
+    //this.scale(30, 30, 30);
+    //this.translate(-2.5, 0.75, -2.5);
+    //this.hive.display();
+    //this.popMatrix();
 
 
     
-    this.pushMatrix();
-    this.bee.display();
-    this.popMatrix();
+    //this.pushMatrix();
+    //this.bee.display();
+    //this.popMatrix();
 
-    this.animate()
+    //this.animate()
 
 
     // ---- END Primitive drawing section
