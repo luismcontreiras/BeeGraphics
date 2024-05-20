@@ -6,8 +6,20 @@ import { MyWing } from '../bee/MyWing.js';
 import { MyCylinder } from '../bee/MyCylinder.js';
 
 export class MyBee extends CGFobject {
-    constructor(scene) {
+    constructor(scene, x, y, z, orientation, velocity = 0) {
         super(scene);
+
+        this.x = x;
+        this.y = y;
+        this.z = z;
+
+        this.orientation = orientation;
+
+        this.velocity = velocity;
+        this.lastUpdateTime = 0;
+
+        this.scaleFactor = 1;
+        this.speedFactor = 1;
 
         this.headRadius = 0.4;
         this.eyeRadius = 0.1; 
@@ -22,6 +34,13 @@ export class MyBee extends CGFobject {
 
         this.wingWidth = 0.5;
         this.wingHeight = 0.3;
+
+
+        // Animation variables
+
+        this.flightTime = 0;
+        this.wingFlapTime = 0;
+
 
         // Initialize bee parts
         this.initHead();
@@ -106,7 +125,7 @@ export class MyBee extends CGFobject {
         const thoraxY = this.headRadius - thoraxOffset; // Position the thorax below the head
         const thoraxZ = -this.headRadius - thoraxOffsetz; 
 
-        this.thoraxPosition = [0, this.headPosition[1] + thoraxY, this.headPosition[2] + thoraxZ];
+        this.thoraxPosition = [this.headPosition[0], this.headPosition[1] + thoraxY, this.headPosition[2] + thoraxZ];
     }
 
     initAbdomen() {
@@ -125,7 +144,8 @@ export class MyBee extends CGFobject {
         // Position the abdomen relative to the thorax
         const abdomenY = this.thoraxPosition[1]  // Position the abdomen below the thorax
         const abdomenZ = this.thoraxPosition[2] - this.thoraxRadiusZ - abdomenOffset // Position the abdomen below the thorax
-        this.abdomenPosition = [0, abdomenY, abdomenZ]; // Center position of the abdomen
+        const abdomenX = this.thoraxPosition[0]; // Center position of the thorax
+        this.abdomenPosition = [abdomenX, abdomenY, abdomenZ]; // Center position of the abdomen
     }
 
     initWings() {
@@ -178,54 +198,95 @@ export class MyBee extends CGFobject {
 
     }
 
+    update(t) {
+        this.flightTime += t;
+        this.wingFlapTime += t;
+
+        this.x += this.velocity * t * -Math.sin(-this.orientation);
+        this.z += this.velocity * t * Math.cos(this.orientation);
+    }
+
+   
+
     display() {
 
         
+        this.scene.pushMatrix();
+        this.scene.translate(this.x, this.y, this.z);
+
+        this.scene.rotate(this.orientation, 0, 1, 0);
+        this.scene.scale(this.scaleFactor, this.scaleFactor, this.scaleFactor);
+
+
+
+        const oscillationAmplitude = 0.2;
+        const flightOffsetY = Math.sin(this.flightTime * 2 * Math.PI) * oscillationAmplitude;
+
+        const wingFlapAmplitude = Math.PI / 9; 
+        const wingFlapFrequency = 15; 
+        const wingFlapOffset = Math.sin(this.wingFlapTime * 2 * Math.PI * wingFlapFrequency) * wingFlapAmplitude;
+
+        // Apply the flight offset to the position of each part of the bee
+        const currentHeadPosition = [this.headPosition[0], this.headPosition[1] + flightOffsetY, this.headPosition[2]];
+        const currentLeftEyePosition = [this.leftEyePosition[0], this.leftEyePosition[1] + flightOffsetY, this.leftEyePosition[2]];
+        const currentRightEyePosition = [this.rightEyePosition[0], this.rightEyePosition[1] + flightOffsetY, this.rightEyePosition[2]];
+        const currentAntennaePositionLeft = [this.antennaePositionLeft[0], this.antennaePositionLeft[1] + flightOffsetY, this.antennaePositionLeft[2]];
+        const currentAntennaePositionRight = [this.antennaePositionRight[0], this.antennaePositionRight[1] + flightOffsetY, this.antennaePositionRight[2]];
+        const currentThoraxPosition = [this.thoraxPosition[0], this.thoraxPosition[1] + flightOffsetY, this.thoraxPosition[2]];
+        const currentAbdomenPosition = [this.abdomenPosition[0], this.abdomenPosition[1] + flightOffsetY, this.abdomenPosition[2]];
+        const currentFrontLegPosition = [this.frontLegPosition[0], this.frontLegPosition[1] + flightOffsetY, this.frontLegPosition[2]];
+        const currentFrontLegPositionLeft = [this.frontLegPositionLeft[0], this.frontLegPositionLeft[1] + flightOffsetY, this.frontLegPositionLeft[2]];
+        const currentRearLegPosition = [this.rearLegPosition[0], this.rearLegPosition[1] + flightOffsetY, this.rearLegPosition[2]];
+        const currentRearLegPositionLeft = [this.rearLegPositionLeft[0], this.rearLegPositionLeft[1] + flightOffsetY, this.rearLegPositionLeft[2]];
+        const currentLeftWingPosition = [this.leftWingPosition[0], this.leftWingPosition[1] + flightOffsetY, this.leftWingPosition[2]];
+        const currentRightWingPosition = [this.rightWingPosition[0], this.rightWingPosition[1] + flightOffsetY, this.rightWingPosition[2]];
+
+
 
         // Display the head
         this.scene.pushMatrix();
         this.headMaterial.apply();
-        this.scene.translate(...this.headPosition);
+        this.scene.translate(...currentHeadPosition);
         this.head.display();
         this.scene.popMatrix();
 
         // Display the left eye
         this.scene.pushMatrix();
-        this.scene.translate(...this.leftEyePosition);
+        this.scene.translate(...currentLeftEyePosition);
         this.eyeMaterial.apply();
         this.leftEye.display();
         this.scene.popMatrix();
 
         // Display the right eye
         this.scene.pushMatrix();
-        this.scene.translate(...this.rightEyePosition);
+        this.scene.translate(...currentRightEyePosition);
         this.eyeMaterial.apply();
         this.rightEye.display();
         this.scene.popMatrix();
 
         // Display the antennae
         this.scene.pushMatrix();
-        this.scene.translate(...this.antennaePositionLeft);
+        this.scene.translate(...currentAntennaePositionLeft);
         this.scene.rotate(-Math.PI * 0.25, 1, 0, 0);
         this.antennae.display();
         this.scene.popMatrix();
 
         this.scene.pushMatrix();
-        this.scene.translate(...this.antennaePositionRight);
+        this.scene.translate(...currentAntennaePositionRight);
         this.scene.rotate(-Math.PI * 0.25, 1, 0, 0);
         this.antennae.display();
         this.scene.popMatrix();
 
         // Display the thorax
         this.scene.pushMatrix();
-        this.scene.translate(...this.thoraxPosition);
+        this.scene.translate(...currentThoraxPosition);
         this.thoraxMaterial.apply();
         this.thorax.display();
         this.scene.popMatrix();
 
         // Display the abdomen
         this.scene.pushMatrix();
-        this.scene.translate(...this.abdomenPosition);
+        this.scene.translate(...currentAbdomenPosition);
         this.abdomenMaterial.apply();
         this.abdomen.display();
         this.scene.popMatrix();
@@ -234,7 +295,7 @@ export class MyBee extends CGFobject {
         // Front Right
         this.scene.pushMatrix();
         this.legMaterial.apply();
-        this.scene.translate(...this.frontLegPosition);
+        this.scene.translate(...currentFrontLegPosition);
         this.scene.rotate(-Math.PI/4, 0,1,0);
         this.scene.rotate(Math.PI * 0.25, 1,0,0);
         this.frontLegs.display();
@@ -243,7 +304,7 @@ export class MyBee extends CGFobject {
         // Front Left
         this.scene.pushMatrix();
         this.legMaterial.apply();
-        this.scene.translate(...this.frontLegPositionLeft);
+        this.scene.translate(...currentFrontLegPositionLeft);
         this.scene.rotate(Math.PI/4, 0,1,0);
         this.scene.rotate(Math.PI * 0.25, 1,0,0);
         this.frontLegs.display();
@@ -252,7 +313,7 @@ export class MyBee extends CGFobject {
         // Back Right
         this.scene.pushMatrix();
         this.legMaterial.apply();
-        this.scene.translate(...this.rearLegPosition);
+        this.scene.translate(...currentRearLegPosition);
         this.scene.rotate(-Math.PI, 0,1,0);
         this.scene.rotate(Math.PI * 0.25, 1,0,0);
         this.rearLegs.display();
@@ -261,7 +322,7 @@ export class MyBee extends CGFobject {
         // Back Left
         this.scene.pushMatrix();
         this.legMaterial.apply();
-        this.scene.translate(...this.rearLegPositionLeft);
+        this.scene.translate(...currentRearLegPositionLeft);
         this.scene.rotate(-Math.PI, 0,1,0);
         this.scene.rotate(Math.PI * 0.25, 1,0,0);
         this.rearLegs.display();
@@ -269,19 +330,43 @@ export class MyBee extends CGFobject {
 
         // Display the wings
         this.scene.pushMatrix();
-        this.scene.translate(...this.leftWingPosition);
-        this.scene.rotate(-Math.PI/3, 1,0,0);
-        this.wingMaterial.apply(); // Apply wing material
+        this.scene.translate(...currentLeftWingPosition);
+        this.scene.translate(0, 0, 0.2); 
+        this.scene.rotate(wingFlapOffset, 1,0,0);
+        this.scene.translate(0, 0, -0.2);
+        this.scene.rotate(Math.PI/3 , 1,0,0); 
+        this.wingMaterial.apply(); 
         this.leftWing.display();
         this.scene.popMatrix();
 
         this.scene.pushMatrix();
-        this.scene.translate(...this.rightWingPosition);
-        this.scene.rotate(-Math.PI/3, 1,0,0);
-        this.wingMaterial.apply(); // Apply wing material
+        this.scene.translate(...currentRightWingPosition);
+        this.scene.translate(0, 0, 0.2); 
+        this.scene.rotate(wingFlapOffset, 1,0,0); 
+        this.scene.translate(0, 0, -0.2);
+        this.scene.rotate(Math.PI/3, 1,0,0);
+        this.wingMaterial.apply(); 
         this.scene.gl.enable(this.scene.gl.BLEND);
         this.scene.gl.blendFunc(this.scene.gl.SRC_ALPHA, this.scene.gl.ONE_MINUS_SRC_ALPHA);
         this.rightWing.display();
         this.scene.popMatrix();
+
+        this.scene.popMatrix();
+    }
+
+    turn(v) {
+        this.orientation += v * this.speedFactor;
+    }
+
+    accelerate(v) {
+        this.velocity = Math.max(0, this.velocity + v * this.speedFactor);
+    }
+
+    reset() {
+        this.x = 0;
+        this.y = 3;
+        this.z = 0;
+        this.orientation = 0;
+        this.velocity = 0;
     }
 }

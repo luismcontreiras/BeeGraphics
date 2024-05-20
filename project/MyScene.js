@@ -15,6 +15,7 @@ import { MyHive } from "./hive/MyHive.js"
 export class MyScene extends CGFscene {
   constructor() {
     super();
+    this.currentTime = 0;
   }
   init(application) {
     super.init(application);
@@ -81,6 +82,66 @@ export class MyScene extends CGFscene {
     this.setSpecular(0.2, 0.4, 0.8, 1.0);
     this.setShininess(10.0);
   }
+
+
+  animate() {
+    let currentTime = Date.now();
+    if (this.previousTime) {
+        let deltaTime = (currentTime - this.previousTime) / 1000; 
+        this.bee.update(deltaTime);
+        //this.bee.update(deltaTime);
+    }
+    this.previousTime = currentTime;
+
+    // Request the next frame
+    requestAnimationFrame(this.animate.bind(this));
+  }
+
+  
+
+  checkKeys() {
+    var text="Keys pressed: ";
+    var keysPressed=false;
+
+    // Check for key codes e.g. in https://keycode.info/
+    if (this.gui.isKeyPressed("KeyW")) {
+      text+=" W ";
+      keysPressed=true;
+      this.bee.accelerate(0.1);
+    }
+
+
+    if (this.gui.isKeyPressed("KeyS")) {
+      text+=" S ";
+      keysPressed=true;
+      this.bee.accelerate(-0.1);
+    }
+
+    if (this.gui.isKeyPressed("KeyA")) {
+      text += " A ";
+      keysPressed = true;
+      this.bee.turn(Math.PI / 60);
+    }
+
+    if (this.gui.isKeyPressed("KeyD")) {
+      text += " D ";
+      keysPressed = true;
+      this.bee.turn(-Math.PI / 60);
+    }
+
+    if (this.gui.isKeyPressed("KeyR")) {
+      text += " R ";
+      keysPressed = true;
+      this.bee.reset();
+  }
+
+    if (keysPressed) console.log(text);
+  }
+
+  update() {
+    this.checkKeys();
+  }
+
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -91,6 +152,8 @@ export class MyScene extends CGFscene {
     this.loadIdentity();
     // Apply transformations corresponding to the camera position relative to the origin
     this.applyViewMatrix();
+
+    this.update();
 
     // Draw axis
     if (this.displayAxis) this.axis.display();
@@ -122,11 +185,13 @@ export class MyScene extends CGFscene {
     this.hive.display();
     this.popMatrix();
 
+
+    
     this.pushMatrix();
-    this.translate(0, 50, 0);
-    this.scale(5, 5, 5);
     this.bee.display();
     this.popMatrix();
+
+    this.animate()
 
 
     // ---- END Primitive drawing section
