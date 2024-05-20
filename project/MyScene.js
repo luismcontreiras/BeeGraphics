@@ -2,9 +2,11 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } fr
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
-import { MyRock } from "./MyRock.js";
+import { MyFlower } from "./flower/MyFlower.js";
+import { MyRock } from "./rocks/MyRock.js";
+import { MyRockSet } from "./rocks/MyRockSet.js";
+import { MyBee } from "./bee/MyBee.js";
 import { MyGarden } from "./MyGarden.js";
-import { MyRockSet } from "./MyRockSet.js";
 
 
 /**
@@ -14,6 +16,7 @@ import { MyRockSet } from "./MyRockSet.js";
 export class MyScene extends CGFscene {
   constructor() {
     super();
+    this.currentTime = 0;
   }
   init(application) {
     super.init(application);
@@ -40,8 +43,9 @@ export class MyScene extends CGFscene {
     this.sphere = new MySphere(this, 20, 20, 20, false);
     this.panorama = new MyPanorama(this, this.texture);
     this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
+    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0);
+    this.bee = new MyBee(this, 0, 5, 0, 0, 0);
     this.garden = new MyGarden(this);
-    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -79,6 +83,66 @@ export class MyScene extends CGFscene {
     this.planeMaterial.setShininess(10.0);
     this.planeMaterial.loadTexture('images/grass.jpg');
   }
+
+
+  animate() {
+    let currentTime = Date.now();
+    if (this.previousTime) {
+        let deltaTime = (currentTime - this.previousTime) / 1000; 
+        this.bee.update(deltaTime);
+        //this.bee.update(deltaTime);
+    }
+    this.previousTime = currentTime;
+
+    // Request the next frame
+    requestAnimationFrame(this.animate.bind(this));
+  }
+
+  
+
+  checkKeys() {
+    var text="Keys pressed: ";
+    var keysPressed=false;
+
+    // Check for key codes e.g. in https://keycode.info/
+    if (this.gui.isKeyPressed("KeyW")) {
+      text+=" W ";
+      keysPressed=true;
+      this.bee.accelerate(0.1);
+    }
+
+
+    if (this.gui.isKeyPressed("KeyS")) {
+      text+=" S ";
+      keysPressed=true;
+      this.bee.accelerate(-0.1);
+    }
+
+    if (this.gui.isKeyPressed("KeyA")) {
+      text += " A ";
+      keysPressed = true;
+      this.bee.turn(Math.PI / 60);
+    }
+
+    if (this.gui.isKeyPressed("KeyD")) {
+      text += " D ";
+      keysPressed = true;
+      this.bee.turn(-Math.PI / 60);
+    }
+
+    if (this.gui.isKeyPressed("KeyR")) {
+      text += " R ";
+      keysPressed = true;
+      this.bee.reset();
+  }
+
+    if (keysPressed) console.log(text);
+  }
+
+  update() {
+    this.checkKeys();
+  }
+
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
@@ -89,6 +153,8 @@ export class MyScene extends CGFscene {
     this.loadIdentity();
     // Apply transformations corresponding to the camera position relative to the origin
     this.applyViewMatrix();
+
+    this.update();
 
     // Draw axis
     if (this.displayAxis) this.axis.display();
@@ -109,13 +175,12 @@ export class MyScene extends CGFscene {
     this.rotate(-Math.PI / 2.0, 1, 0, 0);
     this.plane.display();
     this.popMatrix();
-
+    
     this.pushMatrix();
-    //this.translate(0, -100, 0);
-    this.rockset.display();
+    this.bee.display();
     this.popMatrix();
 
-
+    this.animate()
 
     // ---- END Primitive drawing section
   }
