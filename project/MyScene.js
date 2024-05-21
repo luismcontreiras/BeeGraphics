@@ -182,12 +182,11 @@ export class MyScene extends CGFscene {
 
     // ---- BEGIN Primitive drawing section
 
-    //this.material.apply();
-    //this.sphere.display();
-    //this.panorama.display();
-    //this.pushMatrix();
-    //this.garden.display();
-    //this.popMatrix();
+    
+    this.panorama.display();
+    this.pushMatrix();
+    this.garden.display();
+    this.popMatrix();
 
     this.pushMatrix();
     this.planeMaterial.apply();
@@ -198,7 +197,8 @@ export class MyScene extends CGFscene {
 
 
     this.pushMatrix();
-    this.translate(-75, -15, -75);
+    this.translate(-75, -5, -75);
+    this.scale(2,2,2);
     this.rockset.display();
     this.popMatrix();
 
