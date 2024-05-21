@@ -52,7 +52,7 @@ export class MyScene extends CGFscene {
     this.garden = new MyGarden(this);
     this.bee = new MyBee(this, 0, 35, 0, 0, 0, 0, this.garden);
     this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
-    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0);
+    this.rockset = new MyRockSet(this, 13, 1, 2, 0.2, 0.7, 1.7, 1.8, 5.0, 10.0); // Example parameters
     this.hive = new MyHive(this);
     this.hivePollen = new MyPollen(this, this.bee.PollenMaterial, -64.5, 40, -59);
 
@@ -184,10 +184,10 @@ export class MyScene extends CGFscene {
 
     //this.material.apply();
     //this.sphere.display();
-    this.panorama.display();
-    this.pushMatrix();
-    this.garden.display();
-    this.popMatrix();
+    //this.panorama.display();
+    //this.pushMatrix();
+    //this.garden.display();
+    //this.popMatrix();
 
     this.pushMatrix();
     this.planeMaterial.apply();
@@ -212,7 +212,8 @@ export class MyScene extends CGFscene {
     this.bee.display();
     this.popMatrix();
 
-    this.animate()
+
+    //this.animate()
 
 
   }
