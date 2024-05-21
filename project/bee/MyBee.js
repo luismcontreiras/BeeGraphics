@@ -496,7 +496,7 @@ export class MyBee extends CGFobject {
         this.orientation = 0;
         this.velocity = 0;
         this.velocityVert = 0;
-        this.moveToHive == false;
+        this.moveToHive = false;
     }
 
     goToHive() {
