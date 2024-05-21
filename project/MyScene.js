@@ -2,11 +2,12 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFshader, CGFtexture } fr
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
-import { MyRock } from "./rocks/MyRock.js";
 import { MyRockSet } from "./rocks/MyRockSet.js";
+import { MyRock } from "./rocks/MyRock.js"
 import { MyBee } from "./bee/MyBee.js";
 import { MyGarden } from "./MyGarden.js"
 import { MyHive } from "./hive/MyHive.js"
+import { MyPollen } from "./bee/MyPollen.js"
 
 /**
  * MyScene
@@ -48,11 +49,13 @@ export class MyScene extends CGFscene {
     this.plane = new MyPlane(this, 30);
     this.sphere = new MySphere(this, 20, 20, 20, false);
     this.panorama = new MyPanorama(this, this.texture);
-    this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
-    this.bee = new MyBee(this);
     this.garden = new MyGarden(this);
-    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0); // Example parameters
+    this.bee = new MyBee(this, 0, 35, 0, 0, 0, 0, this.garden);
+    this.rock = new MyRock(this, 1, 20, 20, 0.2, 2.0);
+    this.rockset = new MyRockSet(this, 5, 1, 3, 0.1, 0.5, 0.7, 2.0, 5.0, 10.0);
     this.hive = new MyHive(this);
+    this.hivePollen = new MyPollen(this, this.bee.PollenMaterial, -64.5, 40, -59);
+
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -87,9 +90,9 @@ export class MyScene extends CGFscene {
   animate() {
     let currentTime = Date.now();
     if (this.previousTime) {
-        let deltaTime = (currentTime - this.previousTime) / 1000; 
-        this.bee.update(deltaTime);
-        //this.bee.update(deltaTime);
+      let deltaTime = (currentTime - this.previousTime) / 1000;
+      this.bee.update(deltaTime);
+      //this.bee.update(deltaTime);
     }
     this.previousTime = currentTime;
 
@@ -97,23 +100,23 @@ export class MyScene extends CGFscene {
     requestAnimationFrame(this.animate.bind(this));
   }
 
-  
+
 
   checkKeys() {
-    var text="Keys pressed: ";
-    var keysPressed=false;
+    var text = "Keys pressed: ";
+    var keysPressed = false;
 
     // Check for key codes e.g. in https://keycode.info/
     if (this.gui.isKeyPressed("KeyW")) {
-      text+=" W ";
-      keysPressed=true;
+      text += " W ";
+      keysPressed = true;
       this.bee.accelerate(0.1);
     }
 
 
     if (this.gui.isKeyPressed("KeyS")) {
-      text+=" S ";
-      keysPressed=true;
+      text += " S ";
+      keysPressed = true;
       this.bee.accelerate(-0.1);
     }
 
@@ -133,7 +136,26 @@ export class MyScene extends CGFscene {
       text += " R ";
       keysPressed = true;
       this.bee.reset();
-  }
+    }
+
+    if (this.gui.isKeyPressed("KeyF")) {
+      text += " F ";
+      keysPressed = true;
+      this.bee.descend(1);
+    }
+
+    if (this.gui.isKeyPressed("KeyP")) {
+      text += " P ";
+      keysPressed = true;
+      this.bee.takePollen();
+    }
+
+    if (this.gui.isKeyPressed("KeyO")) {
+      text += " O ";
+      keysPressed = true;
+      this.bee.goToHive();
+    }
+
 
     if (keysPressed) console.log(text);
   }
@@ -174,19 +196,18 @@ export class MyScene extends CGFscene {
     this.plane.display();
     this.popMatrix();
 
+
     this.pushMatrix();
-    this.translate(0, 100, 0);
+    this.translate(-75, -15, -75);
     this.rockset.display();
     this.popMatrix();
 
     this.pushMatrix();
     this.scale(30, 30, 30);
-    this.translate(-2.5, 0.75, -2.5);
+    this.translate(-2.5, 1.8, -2.5);
     this.hive.display();
     this.popMatrix();
 
-
-    
     this.pushMatrix();
     this.bee.display();
     this.popMatrix();
@@ -194,6 +215,5 @@ export class MyScene extends CGFscene {
     this.animate()
 
 
-    // ---- END Primitive drawing section
   }
 }

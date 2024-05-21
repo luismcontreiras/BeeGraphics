@@ -45,7 +45,7 @@ export class MyFlower extends CGFobject {
         this.PetalMaterial.setShininess(10.0);
 
         this.ReceptacleMaterial = new CGFappearance(this.scene);
-        this.ReceptacleTexture = new CGFtexture(this.scene, "./images/stem.jpg");
+        this.ReceptacleTexture = new CGFtexture(this.scene, "./images/receptacle.jpg");
         this.ReceptacleMaterial.setTexture(this.ReceptacleTexture);
         this.ReceptacleMaterial.setTextureWrap('REPEAT', 'REPEAT');
         this.ReceptacleMaterial.setAmbient(0.3, 0.3, 0.3, 1);
@@ -68,11 +68,6 @@ export class MyFlower extends CGFobject {
     display() {
         this.scene.pushMatrix();
         this.stem.display();
-        this.scene.popMatrix();
-
-
-        // Display the receptacle
-        this.scene.pushMatrix();
         this.receptacle.display();
         this.scene.popMatrix();
 

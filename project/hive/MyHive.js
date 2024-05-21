@@ -44,14 +44,14 @@ export class MyHive extends CGFobject {
         // Display entrance cube
         this.scene.pushMatrix();
         this.HiveMaterial.apply();
-        this.scene.translate(0, -0.65, 0.55);
+        this.scene.translate(0, -0.55, 0.55);
         this.scene.scale(0.9, 0.1, 0.1);
         this.cube.display();
         this.scene.popMatrix();
 
         this.scene.pushMatrix();
         this.BlackMaterial.apply();
-        this.scene.translate(0, -0.55, 0.451);
+        this.scene.translate(0, -0.45, 0.451);
         this.scene.scale(0.9, 0.1, 0.1);
         this.cube.display();
         this.scene.popMatrix();

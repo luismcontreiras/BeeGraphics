@@ -1,4 +1,4 @@
-import { CGFobject } from '../lib/CGF.js';
+import { CGFobject, CGFappearance, CGFtexture } from '../lib/CGF.js';
 import { MyFlower } from "./flower/MyFlower.js";
 
 let petalColors = [
@@ -21,17 +21,27 @@ let greenShades = [
     [0, 1.0, 0], // Pure Green
 ];
 
+let yellowShades = [
+    [1, 1, 0], // Pure Yellow
+    [1, 1, 0.5], // Light Yellow
+    [1, 1, 0.75], // Very Light Yellow
+    [0.9, 0.9, 0], // Dark Yellow
+    [0.8, 0.8, 0], // Very Dark Yellow
+    [1, 0.9, 0], // Orange Yellow
+    [1, 0.8, 0], // Dark Orange Yellow
+];
+
 
 function getRandomColor(colorArray) {
     let index = Math.floor(Math.random() * colorArray.length);
     return colorArray[index];
 }
 function getRandomFlowerAttributes() {
-    let outer_radius = Math.random() * (7 - 3) + 3; // Random number between 3 and 7
-    let petal_count = Math.random() * (6 - 1) + 1;
+    let outer_radius = Math.random() * (7 - 5) + 5; // Random number between 3 and 7
+    let petal_count = Math.random() * (8 - 5) + 5;
     let petal_color = getRandomColor(petalColors); // Assuming getRandomColor is a function that returns a random color
     let receptacle_radius = Math.random() * (2 - 1.5) + 1.5; // Random number between 0 and 5
-    let receptacle_color = getRandomColor(greenShades);
+    let receptacle_color = getRandomColor(yellowShades);
     let stem_stacks = [8];
     let stem_total = 8;
     let random_stem = 0;
@@ -52,23 +62,26 @@ export class MyGarden extends CGFobject {
         super(scene);
 
         this.flowers = [];
-        for (let i = 0; i < 50; i++) {
-            let [outer_radius, petal_count, petal_color, receptacle_radius, receptacle_color, stem_stacks, stem_total, stem_radius, stem_color, leaf_color] = getRandomFlowerAttributes();
-
-            this.flowers.push(new MyFlower(this.scene, outer_radius, petal_count, petal_color, receptacle_radius, receptacle_color, stem_stacks, stem_total, stem_radius, stem_color, leaf_color));
+        for (var i = 0; i < 5; i++) {
+            this.flowers[i] = [];
+            for (var j = 0; j < 5; j++) {
+                let [outer_radius, petal_count, petal_color, receptacle_radius, receptacle_color, stem_stacks, stem_total, stem_radius, stem_color, leaf_color] = getRandomFlowerAttributes();
+                this.flowers[i][j] = new MyFlower(this.scene, outer_radius, petal_count, petal_color, receptacle_radius, receptacle_color, stem_stacks, stem_total, stem_radius, stem_color, leaf_color);
+            }
         }
+    }
+    getFlowers() {
+        return this.flowers;
     }
 
     display() {
-        let distance = 0;
-        for (let i = 0; i < this.flowers.length; i++) {
-            this.scene.pushMatrix();
-            this.scene.rotate(Math.PI / 2, 1, 0, 0);
-            this.scene.translate((i % 5) * 15, distance, -this.flowers[i].stem_total);
-            this.flowers[i].display();
-            this.scene.popMatrix();
-            if (i % 5 === 4) {
-                distance += 15;
+        for (var i = 0; i < 5; i++) {
+            for (var j = 0; j < 5; j++) {
+                this.scene.pushMatrix();
+                this.scene.translate(j * 20, this.flowers[i][j].stem_total, i * 20);
+                this.scene.rotate(Math.PI / 2, 1, 0, 0);
+                this.flowers[i][j].display();
+                this.scene.popMatrix();
             }
         }
     }
