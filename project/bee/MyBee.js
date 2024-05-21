@@ -318,10 +318,10 @@ export class MyBee extends CGFobject {
             Math.abs(this.y - 40) < epsilon &&
             Math.abs(this.z - (-59)) < epsilon) {
             this.beePolen = false;
-            this.pushMatrix();
-            this.translate(-64.5, 40, -59);
+            this.scene.pushMatrix();
+            this.scene.translate(-64.5, 40, -59);
             this.hivePollen.display();
-            this.popMatrix();
+            this.scene.popMatrix();
         }
 
 
