@@ -8,6 +8,7 @@ import { MyBee } from "./bee/MyBee.js";
 import { MyGarden } from "./MyGarden.js"
 import { MyHive } from "./hive/MyHive.js"
 import { MyPollen } from "./bee/MyPollen.js"
+import { grass } from "./grass.js"
 
 /**
  * MyScene
@@ -55,6 +56,7 @@ export class MyScene extends CGFscene {
     this.rockset = new MyRockSet(this, 13, 1, 2, 0.2, 0.7, 1.7, 1.8, 5.0, 10.0); // Example parameters
     this.hive = new MyHive(this);
     this.hivePollen = new MyPollen(this, this.bee.PollenMaterial, -64.5, 40, -59);
+    this.grass = new grass(this, 5000);
 
 
     //Objects connected to MyInterface
@@ -210,6 +212,10 @@ export class MyScene extends CGFscene {
 
     this.pushMatrix();
     this.bee.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    this.grass.display();
     this.popMatrix();
 
 

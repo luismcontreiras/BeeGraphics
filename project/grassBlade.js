@@ -8,40 +8,32 @@ export class GrassBlade extends CGFobject {
     }
 
     wind() {
-        // Define wind parameters
-        const windStrength = Math.random() * 0.04 - 0.02; // Random wind strength between -0.02 and 0.02
-        const maxAngle = Math.PI / 12; // Maximum angle of oscillation (about 15 degrees)
-    
-        // Loop through each segment of the grass blade
+
+        const windStrength = Math.random() * 0.04 - 0.02;
+        const maxAngle = Math.PI / 12;
+
         for (let i = 0; i < this.segments; i++) {
-            // Calculate the angle of oscillation for this segment
             const angle = windStrength * (i / (this.segments - 1)) * maxAngle;
-            
-            // Calculate the sine and cosine of the angle
+
             const sinAngle = Math.sin(angle);
             const cosAngle = Math.cos(angle);
-    
-            // Define the indices of the vertices for this segment
+
             const startIndex = i * (this.segments + 1);
             const endIndex = (i + 1) * (this.segments + 1);
-    
-            // Oscillate each vertex in this segment
+
             for (let j = startIndex; j < endIndex; j++) {
-                // Calculate the original x and z coordinates of the vertex
                 const originalX = this.originalVertices[j * 3];
                 const originalZ = this.originalVertices[j * 3 + 2];
-    
-                // Calculate the new x and z coordinates after oscillation
+
                 const newX = originalX + windStrength * originalX * sinAngle;
                 const newZ = originalZ + windStrength * originalZ * cosAngle;
-    
-                // Update the vertex coordinates
+
                 this.vertices[j * 3] = newX;
                 this.vertices[j * 3 + 2] = newZ;
             }
         }
-    
-        this.initBuffers(); // Update the buffers to apply the changes
+
+        this.initBuffers();
     }
 
     takePollen() {
@@ -71,47 +63,41 @@ export class GrassBlade extends CGFobject {
 
         }
     }
-    
+
 
     initBuffers() {
         this.vertices = [];
         this.indices = [];
         this.normals = [];
-    
-        // Define the size of the blade with some randomness
+
         let height = 1 + Math.random() * 0.5;
         let width = 0.05 + Math.random() * 0.05;
-    
-        // Define the curvature of the blade
+
         let curve = Math.random() * 0.05;
-    
-        // Define the number of segments
+
         let segments = 5;
-    
-        // Define the vertices, indices, and normals of the blade
+
         for (let i = 0; i <= segments; i++) {
             let y = (height / segments) * i;
             let curveOffset = curve * (i / segments);
-    
-            this.vertices.push(0, y, curveOffset); // Only one x-coordinate for the triangle
+
+            this.vertices.push(0, y, curveOffset);
         }
-    
-        // Define the base vertices of the blade
+
         this.vertices.push(-width / 2, 0, 0);
         this.vertices.push(width / 2, 0, 0);
-    
+
         for (let i = 0; i < segments; i++) {
             let baseIndex = i;
-            this.indices.push(baseIndex, baseIndex + 1, segments + 1); // Base left vertex
-            this.indices.push(baseIndex + 1, segments + 2, baseIndex); // Base right vertex
-    
+            this.indices.push(baseIndex, baseIndex + 1, segments + 1);
+            this.indices.push(baseIndex + 1, segments + 2, baseIndex);
+
             this.normals.push(0, 0, 1);
         }
-    
-        // Define the normals for the base vertices
+
         this.normals.push(0, 0, 1);
         this.normals.push(0, 0, 1);
-    
+
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
     }

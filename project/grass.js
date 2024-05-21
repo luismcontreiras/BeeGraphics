@@ -15,9 +15,9 @@ export class grass extends CGFobject {
         for (let i = 0; i < numBlades; i++) {
             let blade = new GrassBlade(scene);
             this.blades.push(blade);
-            let x = Math.random() * 50 - 25; // Random x position between -25 and 25
-            let z = Math.random() * 50 - 25; // Random z position between -25 and 25
-            this.positions.push({x: x, z: z});
+            let x = Math.random() * 50 - 25;
+            let z = Math.random() * 50 - 25;
+            this.positions.push({ x: x, z: z });
         }
     }
 
@@ -27,7 +27,7 @@ export class grass extends CGFobject {
             this.scene.pushMatrix();
             let pos = this.positions[i];
             this.scene.translate(pos.x, 0, pos.z);
-            this.blades[i].wind(); // Apply wind effect to blade
+            this.blades[i].wind();
             this.blades[i].display();
             this.scene.popMatrix();
         }
